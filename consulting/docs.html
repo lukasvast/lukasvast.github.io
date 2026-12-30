@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Adriawise handbook</title>
+<script>try{var t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231c5fae'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='none' stroke='%23ffffff' stroke-width='2.6'/%3E%3Cpath d='M16 3v26M3 16h26' stroke='%23ffffff' stroke-width='2.6'/%3E%3C/svg%3E">
+<style>
+/* Same look as the public site (index.html): Swiss grid skeleton, DIN labels, square corners and
+   one accent, Pučina (deep Adriatic blue). System fonts only: no third-party requests.
+   The brand rules are written out below, in Brand. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff;
+  --paper:#f5f5f3;      /* raised surfaces: template boxes, contents hover */
+  --ink:#0b0b0b;
+  --muted:#555555;
+  --line:#dddddd;
+  --dash:#bbbbbb;
+  --accent:#1c5fae;     /* Pučina: links, labels, fills, marks */
+  --on-accent:#ffffff;  /* text on accent fills */
+  --rule:#0b0b0b;
+  --panel:#0b0b0b;      /* code blocks */
+  --header:rgba(255,255,255,.95);
+  --display:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --din:"DIN Alternate","Bahnschrift","DIN 2014","D-DIN","Helvetica Neue",Arial,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c0c0c;--paper:#151515;--ink:#efefed;--muted:#a3a3a3;--line:#2c2c2c;--dash:#444444;--accent:#7fb2f0;--on-accent:#0b0b0b;--rule:#efefed;--panel:#181818;--header:rgba(12,12,12,.94)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c0c0c;--paper:#151515;--ink:#efefed;--muted:#a3a3a3;--line:#2c2c2c;--dash:#444444;--accent:#7fb2f0;--on-accent:#0b0b0b;--rule:#efefed;--panel:#181818;--header:rgba(12,12,12,.94)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:17px/1.6 var(--body);color:var(--ink);background:var(--bg)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5.6vw,3.9rem);font-weight:700;letter-spacing:-.04em;max-width:19ch}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:700;letter-spacing:-.03em;max-width:24ch}
+h3{font-size:1.12rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.lead{font-size:1.15rem;color:var(--muted);max-width:62ch}
+.eyebrow{font:700 .74rem/1.3 var(--din);letter-spacing:.12em;text-transform:uppercase;margin:0 0 1.4em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:var(--header);backdrop-filter:blur(8px);border-bottom:2px solid var(--rule)}
+header .wrap{display:flex;align-items:center;gap:8px 14px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 1.3rem var(--display);letter-spacing:-.05em;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo svg{width:26px;height:26px;flex:none}
+.logo rect{fill:var(--accent)}
+.logo circle,.logo path{fill:none;stroke:var(--on-accent);stroke-width:2.6}
+.logo.big{font-size:2rem;gap:16px}
+.logo.big svg{width:56px;height:56px}
+nav{display:flex;gap:20px;margin-right:6px}
+nav a{color:var(--ink);text-decoration:none;font-size:.94rem;white-space:nowrap}
+nav a:hover{color:var(--accent)}
+.hbtn{font:700 .8rem var(--din);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border:1.5px solid var(--ink);border-radius:0;padding:0 12px;min-height:36px;display:inline-grid;place-items:center;color:var(--ink);background:none;cursor:pointer}
+.hbtn.solid{background:var(--ink);color:var(--bg)}
+.hbtn:hover{border-color:var(--accent);color:var(--accent)}
+.hbtn.solid:hover{background:var(--accent);color:var(--bg)}
+@media(max-width:1040px){nav{order:5;width:100%;overflow-x:auto;padding-bottom:10px}section{scroll-margin-top:106px}}
+@media(max-width:480px){header .wrap{gap:6px;padding:0 16px}.logo{font-size:1.1rem;gap:7px}.logo svg{width:26px;height:26px}.hbtn{font-size:.7rem;padding:0 9px}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--accent);color:var(--on-accent);text-decoration:none;font:700 .8rem var(--din);letter-spacing:.12em;text-transform:uppercase;padding:0 22px}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+
+/* shared components used in the brand guide */
+.co{display:inline-grid;place-items:center;width:32px;height:32px;border:1.5px solid var(--ink);border-radius:50%;font:700 .9rem var(--din)}
+.tag{font:700 .68rem var(--din);letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:var(--on-accent);border-radius:0;padding:3px 8px;margin-bottom:12px;align-self:flex-start}
+
+/* handbook: contents tree on the left, one long page on the right */
+#docs{padding:44px 0 96px}
+.docs{display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px;align-items:start}
+.toc{position:sticky;top:88px;max-height:calc(100vh - 110px);overflow:auto;font-size:.92rem;border-right:1px solid var(--line);padding-right:16px}
+.toc p{font:600 .7rem var(--din);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:24px 0 8px 10px}
+.toc a{display:block;padding:5px 10px;border-radius:0;color:var(--ink);text-decoration:none}
+.toc a.sub{padding-left:26px;color:var(--muted);font-size:.88rem}
+.toc a:hover{background:var(--paper)}
+.toc a.on{background:var(--paper);color:var(--accent);font-weight:600;box-shadow:inset 2px 0 0 var(--accent)}
+.doc{max-width:780px}
+.doc h1{font-size:2.2rem;max-width:none}
+.doc h2{font-size:1.6rem;max-width:none;margin-top:2.4em;padding-top:1.4em;border-top:1px solid var(--line)}
+.doc h3{margin-top:1.8em}
+.doc [id]{scroll-margin-top:84px}
+.doc li{margin-bottom:.5em}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.93rem;margin:6px 0 16px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem var(--din);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+code{font-family:var(--mono);font-size:.88em}
+pre{background:var(--panel);color:#e3eef1;padding:18px;border-radius:0;overflow-x:auto;font-size:.82rem;line-height:1.5}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0 20px}
+.sw div{border:1px solid var(--line);border-radius:0;overflow:hidden;background:var(--paper);font-size:.8rem;padding-bottom:8px}
+.sw i{display:block;height:54px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.sw b,.sw span{display:block;padding:0 10px}
+.sw span{color:var(--muted);font-family:var(--mono);font-size:.74rem}
+.demo{background:var(--paper);border:1px solid var(--line);border-radius:0;padding:20px;margin:12px 0 20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+@media(max-width:860px){.docs{grid-template-columns:minmax(0,1fr);gap:24px}.toc{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:0 0 16px}}
+
+#docs .wrap{max-width:1280px}
+.doc{max-width:960px}
+.part{display:flex;align-items:center;gap:12px;font:700 .78rem var(--din);text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin:88px 0 0}
+.part::before{content:"";width:28px;height:3px;background:var(--accent);flex:none}
+.doc .part+h2{margin-top:.5em;border-top:0;padding-top:0}
+.banner{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--paper);padding:14px 18px;border-radius:0;font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 .78rem var(--din);color:var(--muted)}
+.st{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;font:600 .72rem var(--din);color:var(--ink);background:var(--paper)}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.st.ok{--c:#2f9e6b}.st.vendor{--c:#d99a00}.st.est{--c:#7f93a0}.st.untested{--c:#d0473a}
+.when{color:var(--muted);font-size:.93rem;margin-bottom:10px}
+.tpl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 28px}
+.tpl>div{border:1px solid var(--line);border-radius:0;background:var(--paper);min-width:0}
+.tpl-h{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font:700 .72rem var(--din);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.copy{font:700 .7rem var(--din);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);background:none;color:var(--ink);border-radius:0;padding:3px 8px;cursor:pointer}
+.copy:hover{border-color:var(--accent);color:var(--accent)}
+.t{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px 16px;font-size:.9rem;line-height:1.55}
+ul.src{columns:2;column-gap:32px;font-size:.92rem}
+ul.src li{break-inside:avoid}
+.tocbox>summary{display:none}
+@media(max-width:1060px){.tpl{grid-template-columns:1fr}ul.src{columns:1}}
+@media(max-width:860px){.tocbox{border:1px solid var(--line);border-radius:0;background:var(--paper);padding:10px 12px}.tocbox>summary{display:block;font:700 .8rem var(--din);text-transform:uppercase;letter-spacing:.08em;cursor:pointer}}
+
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:.82rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Adriawise"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32"/><circle cx="16" cy="16" r="7.5"/><path d="M16 3v26M3 16h26"/></svg><span>adriawise</span></a>
+    <a class="hbtn" href="index.html">Website</a>
+    <button id="theme" class="hbtn" type="button" aria-label="Light or dark theme">◐</button>
+  </div>
+</header>
+
+<main>
+<!-- ===== Internal company handbook. NOT access-protected: never publish this file alongside the public website. Serve it only behind a login. ===== -->
+<section id="docs" lang="en">
+  <div class="wrap docs">
+    <aside class="toc" aria-label="Handbook contents">
+      <details class="tocbox" open>
+      <summary>Contents</summary>
+      <a href="index.html">← Website</a>
+      <p>Start here</p>
+      <a href="#d-handbook">About this handbook</a>
+      <p>Company</p>
+      <a href="#d-company">Business plan</a>
+      <a class="sub" href="#d-summary">Summary</a>
+      <a class="sub" href="#d-offer">What we offer</a>
+      <a class="sub" href="#d-pricing">How we price</a>
+      <a class="sub" href="#d-hosting-policy">Where data runs</a>
+      <a class="sub" href="#d-sales">How we win clients</a>
+      <a class="sub" href="#d-dataprotection">Data protection</a>
+      <a href="#d-open">Open decisions</a>
+      <p>Clients</p>
+      <a href="#d-clients">Client playbook</a>
+      <a class="sub" href="#d-journey">Client journey</a>
+      <a class="sub" href="#d-first">Call format</a>
+      <a class="sub" href="#d-organise">Organising the call</a>
+      <a class="sub" href="#d-intro">Call 1: intro</a>
+      <a class="sub" href="#d-discovery">Call 2: discovery</a>
+      <a class="sub" href="#d-explain">What we always explain</a>
+      <a class="sub" href="#d-followup">Follow-ups</a>
+      <a href="#d-templates">Templates (HR / EN)</a>
+      <a class="sub" href="#d-writing">Writing rules</a>
+      <a class="sub" href="#d-t-signature">Signature</a>
+      <a class="sub" href="#d-t-enquiry">Reply to an enquiry</a>
+      <a class="sub" href="#d-t-invite">Calendar invite</a>
+      <a class="sub" href="#d-t-intro">Intro call script</a>
+      <a class="sub" href="#d-t-recap">Same-day recap</a>
+      <a class="sub" href="#d-t-prep">Discovery preparation</a>
+      <a class="sub" href="#d-t-discovery">Discovery call script</a>
+      <a class="sub" href="#d-t-summary">Written summary</a>
+      <a class="sub" href="#d-t-proposal">Proposal cover email</a>
+      <a class="sub" href="#d-t-reminder">Reminder</a>
+      <a class="sub" href="#d-t-decline">Polite decline</a>
+      <p>Knowledge base</p>
+      <a href="#d-ocr">OCR models</a>
+      <a href="#d-other">Other specialised models</a>
+      <a href="#d-hosting">Hosting</a>
+      <a class="sub" href="#d-sovereign">EU sovereign tier</a>
+      <a class="sub" href="#d-euhosted">EU-hosted tier</a>
+      <a class="sub" href="#d-hardware">Own hardware</a>
+      <a href="#d-docker">Running in Docker</a>
+      <a class="sub" href="#d-pitfalls">Common pitfalls</a>
+      <a href="#d-sources">Sources</a>
+      <a class="sub" href="#d-backlog">Research backlog</a>
+      <p>Brand</p>
+      <a href="#d-brand">Style guide</a>
+      <a class="sub" href="#d-name">The name</a>
+      <a class="sub" href="#d-voice">Positioning and voice</a>
+      <a class="sub" href="#d-language">Language rules</a>
+      <a class="sub" href="#d-colours">Colours</a>
+      <a class="sub" href="#d-type">Typography</a>
+      <a class="sub" href="#d-logo">Logo</a>
+      <a class="sub" href="#d-components">Components</a>
+      </details>
+    </aside>
+    <div class="doc">
+      <div class="eyebrow">Handbook · internal</div>
+      <h1>Adriawise handbook</h1>
+      <p class="lead">How we run the company, how we work with clients, what we know about the technology and how we present ourselves. For Adriawise members only.</p>
+      <p class="banner"><strong>Internal and confidential.</strong> This handbook is a separate file, <code>docs.html</code>, and it has no password. Never upload it with the public website; share it only with company members, or serve it behind a login.</p>
+
+      <div class="part">Start here</div>
+      <h2 id="d-handbook">About this handbook</h2>
+      <p>This is where we write down how we run Adriawise. When we decide or learn something, it goes here first, so that everyone works from the same version.</p>
+      <ul>
+        <li><strong>Company:</strong> the business plan – what we are, what we offer, how we price, where client data runs, and the decisions still open.</li>
+        <li><strong>Clients:</strong> how we take a new client from the first email to the proposal, with ready-to-use templates in Croatian and English.</li>
+        <li><strong>Knowledge base:</strong> our research on models, hosting and deployment, with sources and how far each finding can be trusted.</li>
+        <li><strong>Brand:</strong> how we write, look and sound.</li>
+      </ul>
+      <p><strong>How far to trust a finding.</strong> Knowledge base entries carry a date and one or more labels:</p>
+      <p class="meta"><span class="st ok">Official source</span> <span class="st vendor">Vendor or blog</span> <span class="st est">Our estimate</span> <span class="st untested">Untested</span></p>
+      <p class="meta">Last updated 30 Dec 2026</p>
+
+      <div class="part">Company</div>
+      <h2 id="d-company">Business plan</h2>
+      <p class="meta"><span class="st est">Draft</span> Everything not decided yet is listed under <a href="#d-open">Open decisions</a>.</p>
+
+      <h3 id="d-summary">Summary</h3>
+      <ul>
+        <li><strong>What we are:</strong> an IT consulting company. We help businesses use AI and modern IT to improve the way they work, digitally, and we build and look after their web presence.</li>
+        <li><strong>Positioning:</strong> you know your business, we know IT. The client brings the knowledge of their industry and we listen to it; we never claim to know their business better than they do. Our value is IT solutions, including AI, that take routine work off the client so they can focus on what matters.</li>
+        <li><strong>Why clients come to us:</strong> paper and scanned documents they cannot search or reuse, uncertainty about using AI within the GDPR and other rules, and web services spread across too many suppliers.</li>
+        <li><strong>Status (December 2026):</strong> name chosen; adriawise.com and adriawise.hr looked unregistered in our check of 29 December; the public website is drafted in Croatian and English; legal details, contact details and the client portal are still placeholders.</li>
+      </ul>
+
+      <h3 id="d-offer">What we offer</h3>
+      <div class="scroll"><table>
+        <tr><th>Service line</th><th>What it includes</th><th>How we charge</th><th>Public price</th></tr>
+        <tr><td><strong>AI for your business</strong></td><td>Consulting in four steps (analysis, opportunities, plan, implementation) and specialised solutions: document digitisation, data extraction, document search, speech to text, personal data redaction, sorting and translation</td><td>Per project, quoted by scope; often starts with a trial on a sample</td><td>prema ponudi</td></tr>
+        <tr><td><strong>Secure and compliant</strong></td><td>Compliance advice (GDPR, EU AI Act, industry rules), advice on running AI on the client's own hardware, managed hosting of a dedicated open-weight model in the EU</td><td>Advice quoted by scope; hosting as a monthly fee by resources</td><td>prema ponudi</td></tr>
+        <tr><td><strong>Web and IT infrastructure</strong></td><td>Website creation, hosting, domains, maintenance, business email, data storage, lightweight cloud platform</td><td>Website one-off; everything else monthly or yearly</td><td>from 600 € one-off; hosting from 10 €/month; domains from 25 €/year; maintenance from 40 €/month; email from 3 €/month per mailbox; storage from 5 €/month for 100 GB; cloud platform from 20 €/month</td></tr>
+      </table></div>
+      <p><strong>Revenue model (working assumption):</strong> one-off work – consulting, implementation and websites – brings clients in; monthly services – hosting, maintenance, email, storage and AI hosting – are the recurring part. How large each part should be is an open decision.</p>
+
+      <h3 id="d-pricing">How we price</h3>
+      <ul>
+        <li><strong>Scope-based:</strong> consulting, specialised solutions, compliance advice and managed AI hosting are always quoted in writing, by scope, before any work starts.</li>
+        <li><strong>"From" prices:</strong> predictable web services show a starting price, excluding VAT.</li>
+        <li><strong>Free first step:</strong> the 30-minute intro call is free and without obligation. Where it makes sense, we start with a trial on a sample of the client's own documents.</li>
+        <li><strong>Status:</strong> <span class="st untested">Unvalidated</span> the seven public starting prices are suggestions from desk research in December 2026, not checked against our costs or competitors. The domain price is the weakest: the public site says from 25 € a year, but the only .hr price we found was 73.95 € a year at one reseller.</li>
+      </ul>
+
+      <h3 id="d-hosting-policy">Where client data and models run</h3>
+      <p>We choose by the client's compliance needs. The public site names no provider; we are customers of both providers, not partners, and never describe them as partners.</p>
+      <div class="scroll"><table>
+        <tr><th>Option</th><th>Provider</th><th>When</th></tr>
+        <tr><td>Cloud within the EU</td><td>AWS, EU regions</td><td>Data must be stored and processed in the EU, with no requirement on who owns the provider.</td></tr>
+        <tr><td>European sovereign cloud</td><td>STACKIT</td><td>The client needs a European-owned provider, for example in the public sector, a regulated industry or under a contract that rules out non-EU ownership.</td></tr>
+        <tr><td>Client's own hardware</td><td>–</td><td>Data must not leave the client's premises, or the client wants full control.</td></tr>
+      </table></div>
+      <p>Technical details: <a href="#d-hosting">Knowledge base → Hosting</a>.</p>
+
+      <h3 id="d-sales">How we win clients</h3>
+      <ul>
+        <li>The website leads to one action: book a free 30-minute intro call.</li>
+        <li>Two calls, then a written summary and a proposal, with a trial on sample documents where it makes sense.</li>
+        <li>The full process and every email we send are in <a href="#d-clients">Client playbook</a> and <a href="#d-templates">Templates</a>.</li>
+      </ul>
+
+      <h3 id="d-dataprotection">Data protection in our own work</h3>
+      <ul>
+        <li><strong>We are a processor:</strong> when we host models for clients or process their documents, we process personal data on their behalf. Before the first such project we need a data processing agreement template (GDPR Article 28).</li>
+        <li><strong>Client documents:</strong> never copied, stored or used for testing without the client's written agreement.</li>
+        <li><strong>Notes and recordings:</strong> stored only in tools hosted in the EU. Recordings only with the explicit consent of everyone on the call, deleted after a fixed period (to be decided).</li>
+        <li><strong>Our website:</strong> it needs a privacy notice. It collects enquiries by email and stores only the visitor's language and theme choice in their browser.</li>
+        <li><strong>Limits:</strong> our compliance advice does not replace legal advice.</li>
+      </ul>
+
+      <h2 id="d-open">Open decisions</h2>
+      <div class="scroll"><table>
+        <tr><th>Topic</th><th>What is open</th><th>Next step</th></tr>
+        <tr><td>Legal form and registration</td><td>The footer shows placeholders for legal form, OIB, MBS, court, share capital, management and IBAN.</td><td>Decide the legal form, register, fill in the footer.</td></tr>
+        <tr><td>Name and domains</td><td>adriawise.com and adriawise.hr looked unregistered on 29 Dec 2026 (.hr checked via DNS only). Court register and trademarks not checked.</td><td>Register both domains; check the court register and trademarks.</td></tr>
+        <tr><td>Target clients</td><td>Which industries and company sizes we approach first.</td><td>Decide before any outreach beyond the website.</td></tr>
+        <tr><td>Team and roles</td><td>Who leads client calls, who delivers projects, who runs hosting.</td><td>Name an owner for each.</td></tr>
+        <tr><td>Revenue goals, costs and margins</td><td>No targets and no cost model yet. GPU hosting cost is the biggest unknown.</td><td>Build a simple cost model per service once STACKIT and AWS prices are confirmed.</td></tr>
+        <tr><td>Public prices</td><td>Seven "from" prices are unvalidated; the .hr domain price is probably too low.</td><td>Validate against our costs and competitors before launch.</td></tr>
+        <tr><td>Competitors</td><td>Not researched.</td><td>Map who offers AI consulting, document digitisation and web services to Croatian businesses.</td></tr>
+        <tr><td>Call and note tools</td><td>Zoom or Google Meet; which EU-hosted notes tool.</td><td>Pick one of each and set up company accounts.</td></tr>
+        <tr><td>Contracts</td><td>No templates for quotes, terms of service or data processing agreements.</td><td>Prepare them before the first paid project.</td></tr>
+        <tr><td>Website privacy notice</td><td>Missing.</td><td>Write it and link it in the footer.</td></tr>
+        <tr><td>Client portal</td><td>Address and scope undefined; the site links to a placeholder.</td><td>Define what the portal does and who uses it.</td></tr>
+        <tr><td>Recording retention</td><td>The discovery script leaves the retention period open.</td><td>Decide how long recordings are kept.</td></tr>
+        <tr><td>Legal partner</td><td>Our compliance advice does not replace legal advice.</td><td>Decide whether to work with a law firm on compliance projects.</td></tr>
+        <tr><td>Croatian OCR quality</td><td>No public benchmark for Croatian.</td><td>Run our own test (see <a href="#d-backlog">Research backlog</a>) before promising accuracy.</td></tr>
+        <tr><td>Handbook access</td><td>This handbook is a separate file with no login.</td><td>Keep it off the public server; decide where company members get it (shared drive or a page behind a login).</td></tr>
+      </table></div>
+
+      <div class="part">Clients</div>
+      <h2 id="d-clients">Client playbook</h2>
+      <p>Every client should meet the same calm, prepared and professional process, whoever they speak to. We listen more than we talk, we write things down, and we always do what we said we would, when we said we would.</p>
+      <p class="meta"><span class="st est">Draft</span> Timings and steps are our first version; adjust them after the first few clients.</p>
+
+      <h3 id="d-journey">Client journey</h3>
+      <div class="scroll"><table>
+        <tr><th>Stage</th><th>What happens</th><th>Template</th></tr>
+        <tr><td>Enquiry</td><td>Reply within one working day and offer two or three times.</td><td><a href="#d-t-enquiry">Reply to an enquiry</a></td></tr>
+        <tr><td>Intro call · 30 min, free</td><td>Listen, explain how we work, agree the next step.</td><td><a href="#d-t-invite">Calendar invite</a>, <a href="#d-t-intro">Intro call script</a></td></tr>
+        <tr><td>Same day</td><td>Recap what we heard and propose times for the discovery call.</td><td><a href="#d-t-recap">Same-day recap</a></td></tr>
+        <tr><td>Before discovery</td><td>Confirm and tell the client what to prepare.</td><td><a href="#d-t-prep">Discovery preparation</a></td></tr>
+        <tr><td>Discovery call · 60–90 min</td><td>Walk through one to three processes on a shared screen.</td><td><a href="#d-t-discovery">Discovery call script</a></td></tr>
+        <tr><td>Within 2 working days</td><td>Written summary for the client to correct.</td><td><a href="#d-t-summary">Written summary</a></td></tr>
+        <tr><td>Within 5 working days</td><td>Proposal: measures by priority with benefit, cost and risk.</td><td><a href="#d-t-proposal">Proposal cover email</a></td></tr>
+        <tr><td>No reply after a week</td><td>One reminder, then one last check-in two weeks later.</td><td><a href="#d-t-reminder">Reminder</a></td></tr>
+        <tr><td>We cannot help</td><td>Say so early and suggest where to go instead.</td><td><a href="#d-t-decline">Polite decline</a></td></tr>
+      </table></div>
+
+      <h3 id="d-first">Call format</h3>
+      <ul>
+        <li><strong>Two calls:</strong> a short intro call (30 minutes, free, as promised on the public site) and a detailed discovery call (60 to 90 minutes).</li>
+        <li><strong>Channel:</strong> a video call is preferred, because we can share screens and take notes. Phone is fine for the intro call if the client prefers it.</li>
+        <li><strong>Who joins from our side:</strong> where possible, two of us – one leads the conversation, one takes notes.</li>
+        <li><strong>Language:</strong> the client's language, Croatian by default, always with the formal "Vi".</li>
+      </ul>
+
+      <h3 id="d-organise">Organising the call</h3>
+      <ol>
+        <li><strong>Reply within one working day</strong> with the <a href="#d-t-enquiry">enquiry template</a>. No pitch and no attachments.</li>
+        <li><strong>Send a calendar invite</strong> as soon as the client picks a time, with the agenda from the <a href="#d-t-invite">invite template</a>.</li>
+        <li><strong>Prepare for ten minutes:</strong> read the client's website and note what they do. Bring questions, not assumptions.</li>
+        <li><strong>Test the call link</strong> and screen sharing beforehand, and join two minutes early.</li>
+      </ol>
+
+      <h3 id="d-intro">Call 1: intro (30 minutes)</h3>
+      <p><strong>Goal:</strong> find out whether we can help and whether the client wants to continue. We do not solve or sell anything on this call. Wording and questions: <a href="#d-t-intro">Intro call script</a>.</p>
+      <div class="scroll"><table>
+        <tr><th>Minutes</th><th>What happens</th></tr>
+        <tr><td>0–5</td><td>Introductions, consent to take notes, who we are in one sentence.</td></tr>
+        <tr><td>5–20</td><td>The client talks and we listen. At least two thirds of the call is theirs.</td></tr>
+        <tr><td>20–25</td><td>We explain the four steps, the second call and how pricing works.</td></tr>
+        <tr><td>25–30</td><td>Agree the next step: a time for the discovery call and who should join.</td></tr>
+      </table></div>
+      <p><strong>Honest exit:</strong> if we cannot help, we say so on this call and point the client elsewhere.</p>
+
+      <h3 id="d-discovery">Call 2: discovery (60–90 minutes)</h3>
+      <p><strong>Goal:</strong> understand the specific problems in detail – steps one and two of our process on a small scale. The decision-maker joins, plus one or two people who do the work every day, and they show the process on their own screen. Wording and questions: <a href="#d-t-discovery">Discovery call script</a>.</p>
+      <div class="scroll"><table>
+        <tr><th>Minutes</th><th>What happens</th></tr>
+        <tr><td>5</td><td>Recap of the first call; the client corrects anything we got wrong.</td></tr>
+        <tr><td>40–60</td><td>One to three processes from start to finish.</td></tr>
+        <tr><td>10</td><td>Priorities: what hurts most and what to fix first.</td></tr>
+        <tr><td>10</td><td>What happens next: summary in two working days, proposal in five.</td></tr>
+      </table></div>
+      <p><strong>Rules for this call:</strong></p>
+      <ul>
+        <li>No solutions in the first half. Understand the process before naming any tool.</li>
+        <li>No jargon and no promised numbers.</li>
+        <li>Do not copy, store or test on the client's documents without their agreement.</li>
+        <li>Record only with the explicit consent of everyone on the call; otherwise take written notes.</li>
+      </ul>
+
+      <h3 id="d-explain">What we always explain</h3>
+      <ul>
+        <li><strong>Who we are:</strong> IT specialists. The client is the expert in their own business.</li>
+        <li><strong>How we work:</strong> analysis, opportunities, plan, implementation. The client can stop after the plan.</li>
+        <li><strong>Price:</strong> depends on scope and is confirmed in a written quote before any work starts. The intro call is free.</li>
+        <li><strong>Data:</strong> where their data would be processed – a cloud within the EU, a European sovereign cloud or their own hardware – chosen by their compliance needs.</li>
+        <li><strong>Trial first:</strong> where it makes sense, a trial on a sample of their own documents.</li>
+        <li><strong>Limits:</strong> AI is not always the right answer, and our compliance advice does not replace legal advice.</li>
+      </ul>
+
+      <h3 id="d-followup">Follow-ups</h3>
+      <div class="scroll"><table>
+        <tr><th>When</th><th>What we send</th></tr>
+        <tr><td>Same day as the intro call</td><td><a href="#d-t-recap">Same-day recap</a> with the next step.</td></tr>
+        <tr><td>When the discovery call is booked</td><td>Calendar invite and <a href="#d-t-prep">Discovery preparation</a>.</td></tr>
+        <tr><td>Within two working days of discovery</td><td><a href="#d-t-summary">Written summary</a> for the client to correct.</td></tr>
+        <tr><td>Within five working days of discovery</td><td>Proposal with the <a href="#d-t-proposal">cover email</a>.</td></tr>
+        <tr><td>One week without a reply</td><td><a href="#d-t-reminder">Reminder</a>; two weeks later, one last check-in.</td></tr>
+      </table></div>
+      <p><strong>Notes:</strong> write them up within an hour of each call and keep one record per client, in an EU-hosted tool.</p>
+
+      <h2 id="d-templates">Templates (HR / EN)</h2>
+      <p>Every template exists in Croatian and English. Copy it, replace every placeholder in square brackets, and read it once more before sending. Write in the client's language: if they write to us in English, we answer in English.</p>
+
+      <h3 id="d-writing">Writing rules</h3>
+      <ul>
+        <li><strong>Greeting (HR):</strong> "Poštovana gospođo [Prezime]," or "Poštovani gospodine [Prezime],"; if unsure, "Poštovani,". After the comma the text continues with a lowercase letter, as Croatian orthography requires.</li>
+        <li><strong>Greeting (EN):</strong> "Dear Ms [Surname]," or "Dear Mr [Surname],"; the text continues with a capital letter.</li>
+        <li><strong>Formal address:</strong> Vi, Vas, Vaš, Vam always capitalised when writing to one person.</li>
+        <li><strong>Closing:</strong> "S poštovanjem," for a first email and a decline; "Srdačan pozdrav," once we have spoken. In English, "Kind regards," throughout.</li>
+        <li><strong>Subject line</strong> says what the email is about; one email, one purpose, one clear next step.</li>
+        <li><strong>Times:</strong> always offer specific dates and times, never "let us know when suits you".</li>
+        <li><strong>No promised numbers</strong> – savings, accuracy or time – before a trial on the client's own material.</li>
+        <li><strong>Attachments:</strong> PDF only, named "Adriawise – [Tvrtka] – [dokument] – [datum]".</li>
+        <li><strong>Response time:</strong> reply to every client email within one working day, even if only to say when a full answer will follow.</li>
+      </ul>
+
+      <h3 id="d-t-signature">Signature</h3>
+      <p class="when">The same signature for everyone, at the end of every email. No images, quotes or slogans.</p>
+      <div class="tpl">
+        <div lang="hr"><div class="tpl-h"><span>Hrvatski</span><button class="copy" type="button">Copy</button></div><div class="t">[Ime Prezime]
+[Funkcija]
+Adriawise [PRAVNI OBLIK]
+Tel.: [TELEFON]
+E-pošta: [EMAIL]</div></div>
+        <div lang="en"><div class="tpl-h"><span>English</span><button class="copy" type="button">Copy</button></div><div class="t">[Name Surname]
+[Role]
+Adriawise [PRAVNI OBLIK]
+Phone: [TELEFON]
+Email: [EMAIL]</div></div>
+      </div>
+      <h3 id="d-t-enquiry">Reply to an enquiry</h3>
+      <p class="when">Within one working day of a new enquiry. No pitch and no attachments.</p>
+      <div class="tpl">
+        <div lang="hr"><div class="tpl-h"><span>Hrvatski</span><button class="copy" type="button">Copy</button></div><div class="t">Predmet: Vaš upit – prijedlog uvodnog razgovora
+
+Poštovana gospođo [Prezime] / Poštovani gospodine [Prezime],
+
+zahvaljujemo na Vašem upitu.
+
+Predlažemo kratak uvodni razgovor od 30 minuta u kojem bismo bolje upoznali Vaše poslovanje i izazove s kojima se susrećete. Razgovor je besplatan i ni na što Vas ne obvezuje.
+
+Odgovara li Vam neki od sljedećih termina?
+– [dan, datum] u [vrijeme]
+– [dan, datum] u [vrijeme]
+– [dan, datum] u [vrijeme]
+
+Razgovor možemo održati videopozivom (Zoom ili Google Meet) ili telefonom, kako Vam više odgovara. Videopoziv nam omogućuje da zajedno pogledamo materijale na zaslonu.
+
+Kako bismo se što bolje pripremili, molimo Vas da nam u jednoj ili dvije rečenice napišete što Vas je potaknulo da nam se obratite.
+
+S poštovanjem,
+[potpis]</div></div>
+        <div lang="en"><div class="tpl-h"><span>English</span><button class="copy" type="button">Copy</button></div><div class="t">Subject: Your enquiry – introductory call
+
+Dear Ms [Surname] / Dear Mr [Surname],
+
+Thank you for your enquiry.
+
+We would like to suggest a short introductory call of 30 minutes, so that we can learn more about your business and the challenges you are facing. The call is free of charge and without obligation.
+
+Would one of the following times suit you?
+– [day, date] at [time]
+– [day, date] at [time]
+– [day, date] at [time]
+
+We can hold the call by video (Zoom or Google Meet) or by phone, whichever you prefer. A video call allows us to look at materials together on screen.
+
+To help us prepare, could you tell us in one or two sentences what prompted you to contact us?
+
+Kind regards,
+[signature]</div></div>
+      </div>
+      <h3 id="d-t-invite">Calendar invite</h3>
+      <p class="when">As soon as the client picks a time. For the discovery call, use the same format with the agenda from the discovery call script.</p>
+      <div class="tpl">
+        <div lang="hr"><div class="tpl-h"><span>Hrvatski</span><button class="copy" type="button">Copy</button></div><div class="t">Naslov: Uvodni razgovor: [Tvrtka] i Adriawise (30 min)
+
+Dnevni red
+1. Upoznavanje (5 min)
+2. Vaše poslovanje i izazovi (15 min)
+3. Kako radimo (5 min)
+4. Sljedeći koraci (5 min)
+
+Sudionici: [imena] (Adriawise), [imena] ([Tvrtka])
+Pridruživanje: [poveznica za videopoziv] ili [broj telefona]
+
+Ako Vam termin više ne odgovara, javite nam pa ćemo dogovoriti drugi.</div></div>
+        <div lang="en"><div class="tpl-h"><span>English</span><button class="copy" type="button">Copy</button></div><div class="t">Title: Introductory call: [Company] and Adriawise (30 min)
+
+Agenda
+1. Introductions (5 min)
+2. Your business and challenges (15 min)
+3. How we work (5 min)
+4. Next steps (5 min)
+
+Participants: [names] (Adriawise), [names] ([Company])
+Join: [video call link] or [phone number]
+
+If the time no longer suits you, let us know and we will find another.</div></div>
+      </div>
+      <h3 id="d-t-intro">Intro call script</h3>
+      <p class="when">A guide, not a text to read out. The client should talk for at least two thirds of the call.</p>
+      <div class="tpl">
+        <div lang="hr"><div class="tpl-h"><span>Hrvatski</span><button class="copy" type="button">Copy</button></div><div class="t">Otvaranje
+„Dobar dan, [Ime]. Hvala Vam što ste odvojili vrijeme. Ja sam [Ime], [funkcija] u tvrtki Adriawise, a s nama je i [Ime], [funkcija].“
+„Prije nego što počnemo: smijemo li tijekom razgovora voditi bilješke? Služe samo za pripremu našeg prijedloga i ne dijelimo ih ni s kim.“
+„Predlažem sljedeće: najprije bismo voljeli čuti nešto o Vama i Vašem poslovanju, zatim ćemo ukratko objasniti kako radimo, a na kraju ćemo dogovoriti sljedeće korake, ako ih bude. Odgovara li Vam to?“
+„Ukratko o nama: mi smo stručnjaci za informacijske tehnologije. Vi najbolje poznajete svoj posao, a naš je zadatak pronaći IT rješenja, uključujući umjetnu inteligenciju, koja će Vam olakšati rad.“
+
+Pitanja (odaberite ona koja odgovaraju razgovoru)
+– Čime se Vaša tvrtka bavi i koliko ljudi u njoj radi?
+– Što Vas je potaknulo da nam se javite upravo sada?
+– Gdje imate dojam da gubite najviše vremena ili novca?
+– Jeste li to već pokušali riješiti? Što se pokazalo dobrim, a što nije?
+– Kojim se programima i alatima svakodnevno služite – primjerice e-poštom, tablicama, računovodstvenim programom ili ERP-om?
+– Tko bi u Vašoj tvrtki odlučivao o ovakvom projektu? Postoji li rok ili okvirni proračun?
+– Kako bi za Vas izgledao dobar rezultat za šest mjeseci?
+
+Kako radimo
+„Radimo u četiri koraka. Najprije analiziramo kako se posao stvarno odvija, zatim pronalazimo što se može pojednostaviti ili automatizirati, potom predlažemo plan s procijenjenim koristima, troškovima i rizicima, a ako se odlučite, plan i provodimo. Nakon prijedloga plana možete stati – ni na što se ne obvezujete.“
+„Cijena ovisi o opsegu posla i uvijek je potvrđujemo pisanom ponudom prije početka rada.“
+
+Zaključak
+„Kao sljedeći korak predlažemo detaljniji razgovor od sat do sat i pol, u kojem bismo zajedno prošli jedan do tri konkretna procesa. Bilo bi korisno da se pridruže i osobe koje te poslove svakodnevno obavljaju.“
+„Hvala Vam na izdvojenom vremenu. Još danas poslat ćemo Vam kratak sažetak razgovora i prijedlog termina.“
+
+Ako ne možemo pomoći
+„Hvala Vam na otvorenosti. Iskreno, mislimo da ovo nije područje u kojem bismo Vam mogli najbolje pomoći. Predlažemo da se obratite [vrsta stručnjaka ili tvrtke].“</div></div>
+        <div lang="en"><div class="tpl-h"><span>English</span><button class="copy" type="button">Copy</button></div><div class="t">Opening
+"Good morning / afternoon, [Name]. Thank you for making the time. I'm [Name], [role] at Adriawise, and with me is [Name], [role]."
+"Before we start: may we take notes during the call? They are used only to prepare our proposal and are not shared with anyone."
+"Here is what I'd suggest: first we'd like to hear about you and your business, then we'll briefly explain how we work, and at the end we'll agree on next steps, if there are any. Does that work for you?"
+"In short, about us: we are IT specialists. You know your business best; our job is to find IT solutions, including AI, that make your work easier."
+
+Questions (choose the ones that fit the conversation)
+– What does your company do, and how many people work there?
+– What made you get in touch with us now?
+– Where do you feel you lose the most time or money?
+– Have you already tried to solve this? What worked and what didn't?
+– Which programs and tools do you use every day – for example email, spreadsheets, accounting software or an ERP?
+– Who would decide on a project like this? Is there a deadline or a budget frame?
+– What would a good result look like for you in six months?
+
+How we work
+"We work in four steps. First we analyse how the work is really done, then we find what can be simplified or automated, then we propose a plan with the expected benefits, costs and risks, and if you decide to go ahead, we carry it out. You can stop after the plan – there is no obligation."
+"The price depends on the scope of the work, and we always confirm it in a written quote before any work starts."
+
+Closing
+"As a next step, we'd suggest a more detailed call of an hour to an hour and a half, where we go through one to three specific processes together. It would help if the people who do this work every day could join."
+"Thank you for your time. Later today we'll send you a short summary of our conversation and a few suggested times."
+
+If we can't help
+"Thank you for being so open. Honestly, we don't think this is an area where we could help you best. We would suggest contacting [type of specialist or company]."</div></div>
+      </div>
+      <h3 id="d-t-recap">Same-day recap</h3>
+      <p class="when">The same day as the intro call. Three to five points, then one clear next step.</p>
+      <div class="tpl">
+        <div lang="hr"><div class="tpl-h"><span>Hrvatski</span><button class="copy" type="button">Copy</button></div><div class="t">Predmet: Sažetak današnjeg razgovora i sljedeći korak
+
+Poštovana gospođo [Prezime] / Poštovani gospodine [Prezime],
+
+zahvaljujemo na današnjem razgovoru. Ukratko, ovako smo Vas razumjeli:
+– [prva točka]
+– [druga točka]
+– [treća točka]
+
+Ako smo nešto krivo razumjeli ili izostavili, molimo Vas da nas ispravite.
+
+Kao sljedeći korak predlažemo detaljniji razgovor u trajanju od 60 do 90 minuta. Odgovara li Vam [dan, datum] u [vrijeme] ili [dan, datum] u [vrijeme]?
+
+Srdačan pozdrav,
+[potpis]</div></div>
+        <div lang="en"><div class="tpl-h"><span>English</span><button class="copy" type="button">Copy</button></div><div class="t">Subject: Summary of today's call and next step
+
+Dear Ms [Surname] / Dear Mr [Surname],
+
+Thank you for today's call. In short, this is how we understood you:
+– [first point]
+– [second point]
+– [third point]
+
+If we have misunderstood or left out anything, please let us know.
+
+As a next step, we suggest a more detailed call of 60 to 90 minutes. Would [day, date] at [time] or [day, date] at [time] suit you?
+
+Kind regards,
+[signature]</div></div>
+      </div>
+      <h3 id="d-t-prep">Discovery preparation</h3>
+      <p class="when">Once the discovery call is booked, together with the calendar invite.</p>
+      <div class="tpl">
+        <div lang="hr"><div class="tpl-h"><span>Hrvatski</span><button class="copy" type="button">Copy</button></div><div class="t">Predmet: Priprema za razgovor [datum]
+
+Poštovana gospođo [Prezime] / Poštovani gospodine [Prezime],
+
+potvrđujemo naš razgovor [dan, datum] u [vrijeme]; pozivnica s poveznicom stiže zasebno.
+
+Kako bi razgovor bio što korisniji, molimo Vas:
+– da pripremite nekoliko primjera dokumenata ili zapisa s kojima svakodnevno radite (dovoljno ih je prikazati na zaslonu; ne trebate nam ih slati),
+– da pripremite popis programa i alata kojima se služite,
+– da se razgovoru, uz osobu koja odlučuje, pridruže i jedna ili dvije osobe koje te poslove svakodnevno obavljaju.
+
+Na razgovoru ćemo Vas zamoliti da nam na zaslonu pokažete kako se posao stvarno odvija. Ne trebate ništa posebno pripremati ni uljepšavati – najkorisnije nam je vidjeti uobičajen radni dan.
+
+Srdačan pozdrav,
+[potpis]</div></div>
+        <div lang="en"><div class="tpl-h"><span>English</span><button class="copy" type="button">Copy</button></div><div class="t">Subject: Preparing for our call on [date]
+
+Dear Ms [Surname] / Dear Mr [Surname],
+
+We are confirming our call on [day, date] at [time]; the invitation with the link follows separately.
+
+To make the call as useful as possible, could you please:
+– prepare a few examples of the documents or records you work with every day (showing them on screen is enough; there is no need to send them to us),
+– prepare a list of the programs and tools you use,
+– ask the person who makes the decision, and one or two people who do this work every day, to join the call.
+
+During the call we will ask you to show us on screen how the work is really done. There is no need to prepare anything special or tidy anything up – seeing an ordinary working day is the most useful for us.
+
+Kind regards,
+[signature]</div></div>
+      </div>
+      <h3 id="d-t-discovery">Discovery call script</h3>
+      <p class="when">A guide for the 60–90 minute call. Agenda: recap (5 min), processes (40–60 min), priorities (10 min), what happens next (10 min). Record only with the explicit consent of everyone on the call.</p>
+      <div class="tpl">
+        <div lang="hr"><div class="tpl-h"><span>Hrvatski</span><button class="copy" type="button">Copy</button></div><div class="t">Otvaranje
+„Dobar dan svima i hvala što ste odvojili vrijeme. Za one koji nisu bili na prvom razgovoru: ja sam [Ime] iz tvrtke Adriawise. Danas bismo voljeli razumjeti kako se Vaš posao stvarno odvija; rješenja ćemo predložiti kasnije, u pisanom obliku.“
+„Smijemo li voditi bilješke?“
+Ako želimo snimati: „Smijemo li razgovor snimiti? Snimka nam služi samo za izradu sažetka, čuvamo je u EU-u i brišemo je nakon [razdoblje]. Ako ne želite, vodit ćemo samo pisane bilješke.“
+„Kratko ponavljanje: na prvom smo razgovoru razumjeli da [sažetak]. Je li to točno?“
+
+Za svaki proces
+– Čime počinje ovaj posao i što je gotov rezultat?
+– Tko obavlja koji korak i u kojem programu?
+– Koliko se često ponavlja i koliko traje?
+– Gdje posao čeka, ponavlja se ili se podaci ručno prepisuju?
+– Što najčešće pođe po zlu i što se tada događa?
+– Koji se podaci pritom obrađuju? Ima li među njima osobnih podataka i gdje se danas pohranjuju?
+– Odnose li se na ovaj proces neki propisi, revizije ili ugovorne obveze?
+– Što se nikako ne smije promijeniti?
+– Možete li nam to pokazati na zaslonu?
+
+Prioriteti
+„Od svega što smo danas vidjeli, što Vam stvara najveći problem? Što biste prvo riješili?“
+
+Zaključak
+„Hvala Vam. U sljedeća dva radna dana poslat ćemo Vam pisani sažetak današnjeg razgovora, a u roku od pet radnih dana prijedlog s mjerama poredanima po prioritetu, uz procjenu koristi, troška i rizika svake od njih.“
+„Gdje to ima smisla, predložit ćemo probnu obradu na uzorku Vaših dokumenata, kako biste rezultate vidjeli prije bilo kakve obveze.“
+Ako je bilo riječi o usklađenosti: „Napominjemo da naše savjetovanje o usklađenosti ne zamjenjuje pravni savjet; prema potrebi rado ćemo surađivati s Vašim pravnim savjetnicima.“</div></div>
+        <div lang="en"><div class="tpl-h"><span>English</span><button class="copy" type="button">Copy</button></div><div class="t">Opening
+"Good morning / afternoon, everyone, and thank you for making the time. For those who weren't on our first call: I'm [Name] from Adriawise. Today we'd like to understand how your work is really done; we'll propose solutions later, in writing."
+"May we take notes?"
+If we want to record: "May we record the call? We use the recording only to write our summary, store it in the EU and delete it after [period]. If you'd prefer not, we'll take written notes only."
+"A quick recap: from our first call, we understood that [summary]. Is that right?"
+
+For each process
+– What starts this task, and what is the finished result?
+– Who does each step, and in which program?
+– How often does it happen, and how long does it take?
+– Where does the work wait, get repeated or get typed in again by hand?
+– What most often goes wrong, and what happens then?
+– Which data is involved? Does it include personal data, and where is it stored today?
+– Do any regulations, audits or contractual obligations apply to this process?
+– What must not change under any circumstances?
+– Could you show us this on screen?
+
+Priorities
+"Of everything we've seen today, what causes you the most trouble? What would you fix first?"
+
+Closing
+"Thank you. Within the next two working days we'll send you a written summary of today's call, and within five working days a proposal with measures in order of priority, each with its expected benefit, cost and risk."
+"Where it makes sense, we'll suggest a trial on a sample of your documents, so that you can see the results before committing to anything."
+If compliance came up: "Please note that our compliance advice does not replace legal advice; where needed, we are happy to work with your legal advisers."</div></div>
+      </div>
+      <h3 id="d-t-summary">Written summary</h3>
+      <p class="when">Within two working days of the discovery call. Facts only; no solutions yet.</p>
+      <div class="tpl">
+        <div lang="hr"><div class="tpl-h"><span>Hrvatski</span><button class="copy" type="button">Copy</button></div><div class="t">Predmet: Sažetak razgovora od [datum]
+
+Poštovana gospođo [Prezime] / Poštovani gospodine [Prezime],
+
+zahvaljujemo Vama i Vašim kolegama na razgovoru [datum]. U nastavku je naš sažetak.
+
+Procesi koje smo prošli
+1. [naziv procesa] – [kratak opis]
+2. [naziv procesa] – [kratak opis]
+
+Prilike za poboljšanje
+– [prilika – u kojem koraku procesa]
+– [prilika – u kojem koraku procesa]
+
+Otvorena pitanja
+– [pitanje]
+
+Molimo Vas da sažetak pregledate i ispravite sve što nismo dobro razumjeli. Na temelju Vaših ispravaka prijedlog ćemo Vam poslati do [datum].
+
+Srdačan pozdrav,
+[potpis]</div></div>
+        <div lang="en"><div class="tpl-h"><span>English</span><button class="copy" type="button">Copy</button></div><div class="t">Subject: Summary of our call on [date]
+
+Dear Ms [Surname] / Dear Mr [Surname],
+
+Thank you and your colleagues for the call on [date]. Below is our summary.
+
+Processes we covered
+1. [process name] – [short description]
+2. [process name] – [short description]
+
+Opportunities for improvement
+– [opportunity – at which step of the process]
+– [opportunity – at which step of the process]
+
+Open questions
+– [question]
+
+Please review the summary and correct anything we have not understood correctly. Based on your corrections, we will send you our proposal by [date].
+
+Kind regards,
+[signature]</div></div>
+      </div>
+      <h3 id="d-t-proposal">Proposal cover email</h3>
+      <p class="when">Within five working days of the discovery call, with the proposal attached as a PDF.</p>
+      <div class="tpl">
+        <div lang="hr"><div class="tpl-h"><span>Hrvatski</span><button class="copy" type="button">Copy</button></div><div class="t">Predmet: Prijedlog – [Tvrtka]
+
+Poštovana gospođo [Prezime] / Poštovani gospodine [Prezime],
+
+u privitku Vam šaljemo prijedlog izrađen na temelju naših razgovora i sažetka koji ste potvrdili.
+
+Ukratko:
+– predlažemo [broj] mjera, poredanih po prioritetu,
+– za svaku mjeru navodimo očekivanu korist, trošak i rizik,
+– kao prvi korak predlažemo [prvi korak].
+
+Navedene cijene ne uključuju PDV i vrijede do [datum]. Ni na što se ne obvezujete dok pisanu ponudu ne potvrdite.
+
+Rado ćemo prijedlog proći s Vama na kratkom razgovoru. Odgovara li Vam [dan, datum] u [vrijeme]?
+
+Srdačan pozdrav,
+[potpis]</div></div>
+        <div lang="en"><div class="tpl-h"><span>English</span><button class="copy" type="button">Copy</button></div><div class="t">Subject: Proposal – [Company]
+
+Dear Ms [Surname] / Dear Mr [Surname],
+
+Please find attached our proposal, based on our conversations and the summary you confirmed.
+
+In short:
+– we propose [number] measures, in order of priority,
+– for each measure we state the expected benefit, cost and risk,
+– as a first step, we suggest [first step].
+
+The prices quoted exclude VAT and are valid until [date]. You are not committing to anything until you confirm a written quote.
+
+We would be glad to go through the proposal with you in a short call. Would [day, date] at [time] suit you?
+
+Kind regards,
+[signature]</div></div>
+      </div>
+      <h3 id="d-t-reminder">Reminder</h3>
+      <p class="when">After one week without a reply. Send one reminder; after two more weeks, one last check-in with the extra paragraph below, then leave it with the client.</p>
+      <div class="tpl">
+        <div lang="hr"><div class="tpl-h"><span>Hrvatski</span><button class="copy" type="button">Copy</button></div><div class="t">Predmet: Re: [izvorni predmet]
+
+Poštovana gospođo [Prezime] / Poštovani gospodine [Prezime],
+
+javljamo se u vezi s [prijedlogom / sažetkom / prijedlogom termina] koji smo Vam poslali [datum]. Imate li kakvih pitanja ili Vam možemo još nešto pojasniti?
+
+Ako Vam sada nije zgodno, slobodno nam javite kada bi Vam bilo prikladnije da se ponovno čujemo.
+
+Srdačan pozdrav,
+[potpis]</div></div>
+        <div lang="en"><div class="tpl-h"><span>English</span><button class="copy" type="button">Copy</button></div><div class="t">Subject: Re: [original subject]
+
+Dear Ms [Surname] / Dear Mr [Surname],
+
+We are following up on the [proposal / summary / suggested times] we sent you on [date]. Do you have any questions, or is there anything we can clarify?
+
+If now is not a good time, just let us know when it would suit you better to talk again.
+
+Kind regards,
+[signature]</div></div>
+      </div>
+      <p class="when">Last check-in only: add this paragraph before the closing.</p>
+      <div class="tpl">
+        <div lang="hr"><div class="tpl-h"><span>Hrvatski</span><button class="copy" type="button">Copy</button></div><div class="t">Ne želimo Vas opterećivati porukama, pa je ovo naša posljednja poruka o ovoj temi. Ako se kasnije odlučite, rado ćemo nastaviti ondje gdje smo stali.</div></div>
+        <div lang="en"><div class="tpl-h"><span>English</span><button class="copy" type="button">Copy</button></div><div class="t">We don't want to fill your inbox, so this is our last message on this topic. If you decide to go ahead later, we will be glad to pick up where we left off.</div></div>
+      </div>
+      <h3 id="d-t-decline">Polite decline</h3>
+      <p class="when">When we cannot help well. Say so early, and point the client somewhere better.</p>
+      <div class="tpl">
+        <div lang="hr"><div class="tpl-h"><span>Hrvatski</span><button class="copy" type="button">Copy</button></div><div class="t">Predmet: Vaš upit
+
+Poštovana gospođo [Prezime] / Poštovani gospodine [Prezime],
+
+još jednom zahvaljujemo na Vašem upitu i vremenu koje ste nam posvetili.
+
+Nakon razgovora smatramo da ovo nije područje u kojem bismo Vam mogli najbolje pomoći, a ne bismo Vam željeli nuditi nešto u što nismo sigurni. Predlažemo da se obratite [vrsta stručnjaka ili tvrtke].
+
+Ako Vam u budućnosti zatreba neka od naših usluga, rado ćemo se ponovno čuti.
+
+S poštovanjem,
+[potpis]</div></div>
+        <div lang="en"><div class="tpl-h"><span>English</span><button class="copy" type="button">Copy</button></div><div class="t">Subject: Your enquiry
+
+Dear Ms [Surname] / Dear Mr [Surname],
+
+Thank you again for your enquiry and for the time you gave us.
+
+After our conversation, we believe this is not an area where we could help you best, and we would not want to offer you something we are not confident in. We would suggest contacting [type of specialist or company].
+
+If you need any of our services in the future, we will be glad to hear from you again.
+
+Kind regards,
+[signature]</div></div>
+      </div>
+
+      <div class="part">Knowledge base</div>
+      <h2 id="d-ocr">OCR models</h2>
+      <p class="meta">Last checked 29 Dec 2026 · <span class="st vendor">Vendor and blog comparisons</span></p>
+      <p>The leaders today are small, dedicated document models of around one billion parameters that turn a page image into Markdown, including tables and formulas. Scores are from the OmniDocBench v1.6 benchmark as published in autumn 2026; the order differs from source to source.</p>
+      <div class="scroll"><table>
+        <tr><th>Model</th><th>Size</th><th>Licence</th><th>Score</th><th>Note</th></tr>
+        <tr><td>TeleOCR</td><td>1.2B</td><td>Apache 2.0</td><td>96.9</td><td>newest leader in one comparison</td></tr>
+        <tr><td>OvisOCR2</td><td>0.8B</td><td>Apache 2.0</td><td>96.5</td><td></td></tr>
+        <tr><td><strong>PaddleOCR-VL-1.6</strong></td><td>0.9B</td><td>Apache 2.0</td><td>96.3</td><td>our recommendation: most mature tooling, about 2 GB of VRAM</td></tr>
+        <tr><td>MinerU2.5-Pro</td><td>–</td><td>check</td><td>95.8</td><td>the MinerU toolkit is AGPL as far as we know, which matters for hosted services</td></tr>
+        <tr><td>GLM-OCR</td><td>–</td><td>check</td><td>95.2</td><td></td></tr>
+        <tr><td>dots.ocr</td><td>–</td><td>check</td><td>~90.5</td><td></td></tr>
+        <tr><td>DeepSeek-OCR 2</td><td>3B</td><td>check</td><td>90.3</td><td>needs a GPU with 16 GB or more</td></tr>
+      </table></div>
+      <ul>
+        <li><strong>Digital PDFs:</strong> PDFs that already contain a text layer do not need a vision model. Docling (MIT licence) extracts them on a CPU; send only scans and photographs to the GPU model.</li>
+        <li><strong>Croatian:</strong> we found no public benchmark for Croatian. One study on another diacritic-heavy language showed a model missing most diacritics, so č, ć, đ, š and ž must be checked on real samples.</li>
+        <li><strong>Handwriting:</strong> expect noticeably lower accuracy than for print with all of these models.</li>
+      </ul>
+
+      <h2 id="d-other">Other specialised models</h2>
+      <p class="meta">Last checked 29 Dec 2026 · <span class="st est">Our knowledge, not freshly researched</span></p>
+      <p>This list reflects our experience rather than a fresh benchmark; check the licence and the quality in Croatian before use.</p>
+      <div class="scroll"><table>
+        <tr><th>Task</th><th>Typical open model</th><th>Business use</th></tr>
+        <tr><td>Speech to text</td><td>Whisper large-v3 (permissive: MIT / Apache 2.0)</td><td>meeting notes, call transcripts; supports Croatian</td></tr>
+        <tr><td>Document search</td><td>BGE-M3 embeddings + a reranker</td><td>questions and answers over contracts and manuals</td></tr>
+        <tr><td>Field extraction</td><td>a small LLM after OCR (about 4 B, or a quantised 7–8 B, on a 24 GB card shared with the other models)</td><td>invoice number, tax ID, amounts and dates into a spreadsheet or ERP</td></tr>
+        <tr><td>Personal data detection</td><td>GLiNER-type models (licence varies by variant; some are non-commercial)</td><td>redacting names and tax IDs before further processing (GDPR)</td></tr>
+        <tr><td>Classification and routing</td><td>a small LLM or a fine-tuned classifier</td><td>sorting incoming email and documents</td></tr>
+        <tr><td>Translation</td><td>MADLAD-400 (Apache 2.0)</td><td>NLLB is licensed for non-commercial use only – avoid it</td></tr>
+      </table></div>
+      <p>The typical processing chain is: OCR → field extraction → personal data redaction → search.</p>
+
+      <h2 id="d-hosting">Hosting</h2>
+      <p class="meta">Last checked 29 Dec 2026 · provider facts <span class="st ok">Official sources</span> · prices <span class="st vendor">One third-party listing</span> · hardware tiers <span class="st est">Our estimate</span></p>
+      <p>We offer two cloud tiers and pick by the client's compliance needs. The public site names neither provider. We are a customer of both, not a partner of either.</p>
+      <h3 id="d-sovereign">EU sovereign tier: STACKIT</h3>
+      <ul>
+        <li><strong>When:</strong> the client needs a European-owned provider, for example public sector, regulated industries or a contract that rules out non-EU ownership. STACKIT is a European-owned sovereign cloud (Schwarz Group, Germany).</li>
+        <li><strong>GPU machines:</strong> STACKIT Compute Engine GPU offers NVIDIA L40S (48 GB per GPU; flavours <code>n2.14d.g1</code>, <code>n2.28d.g2</code>, <code>n2.56d.g4</code> with 1, 2 or 4 GPUs), plus A100 and H100 types. One L40S comfortably runs the whole Docker stack below.</li>
+        <li><strong>Region:</strong> pricing is listed for region EU01; check the STACKIT portal for live GPU availability and current prices.</li>
+        <li><strong>Setup:</strong> the Docker Compose file under "Running in Docker" runs unchanged; with 48 GB the memory fractions can be raised or a larger LLM used.</li>
+      </ul>
+      <h3 id="d-euhosted">EU-hosted tier: AWS</h3>
+      <p>For clients whose requirement is that data is stored and processed in the EU, without a requirement on who owns the provider.</p>
+      <ul>
+        <li><strong>Simplest:</strong> a single EC2 <code>g6.xlarge</code> instance (NVIDIA L4, 24 GB) running the models in Docker with vLLM. Enough for any OCR model of around 1 B parameters plus embeddings.</li>
+        <li><strong>Batch workloads:</strong> digitisation usually arrives in batches, so SageMaker Batch Transform or an endpoint that scales down when idle avoids paying for a GPU around the clock. SageMaker reportedly costs 20–40% more per hour than plain EC2.</li>
+        <li><strong>Cost:</strong> one listing shows the SageMaker instance <code>ml.g6.xlarge</code> at roughly 1.4 per hour in Frankfurt (currency not stated), i.e. around 1,000 a month if it runs 24/7. The plain EC2 <code>g6.xlarge</code> should be cheaper; we have no verified figure. Check the AWS pricing page.</li>
+        <li><strong>Sovereignty:</strong> the AWS European Sovereign Cloud (Brandenburg, Germany) has offered G6 GPU instances since May 2026. It is still AWS, so where European ownership of the provider is required, use the sovereign tier.</li>
+      </ul>
+      <h3 id="d-hardware">On your own hardware</h3>
+      <div class="scroll"><table>
+        <tr><th>Setup</th><th>Hardware</th><th>Suitable for</th></tr>
+        <tr><td>CPU only</td><td>a modern office server, 16–32 GB RAM</td><td>Docling on digital PDFs, classic PaddleOCR; slow on scans</td></tr>
+        <tr><td>Entry GPU</td><td>one NVIDIA card with 12–16 GB VRAM</td><td>one OCR model of around 1 B at low volume</td></tr>
+        <tr><td>Recommended</td><td>one 24 GB NVIDIA card, 64 GB RAM, fast SSD</td><td>OCR, Whisper, embeddings and a small LLM on one machine</td></tr>
+        <tr><td>Heavy</td><td>a 48 GB card (L40S class) or two 24 GB cards</td><td>larger LLMs or high page volumes</td></tr>
+      </table></div>
+      <p>The entry and recommended tiers are our estimates. Published throughput ranges from 35 to 80 pages per minute on an L40S depending on model and source – measure on your own documents.</p>
+
+      <h2 id="d-docker">Running in Docker</h2>
+      <p class="meta">Last checked 29 Dec 2026 · OCR flags <span class="st ok">Official vLLM recipe</span> · everything else <span class="st untested">Untested</span></p>
+      <p>There is a unified way: Docker with <strong>vLLM</strong>. The official <code>vllm/vllm-openai</code> image serves OCR vision models, ordinary LLMs, embeddings, rerankers and speech models behind the same OpenAI-compatible API, so every model is called in the same way. vLLM serves one model per container, so the usual pattern is one container per model in a single Docker Compose file, each on its own port.</p>
+      <ol>
+        <li><strong>Prepare the machine:</strong> Linux with an NVIDIA GPU, the NVIDIA driver, Docker and the NVIDIA Container Toolkit (install these yourself on a STACKIT GPU server). On AWS, a <code>g6.xlarge</code> with the Deep Learning AMI has all of this preinstalled.</li>
+        <li><strong>Save the following as <code>docker-compose.yml</code>:</strong></li>
+      </ol>
+<pre><code>x-vllm: &amp;vllm
+  image: vllm/vllm-openai:latest   # pin a version for production
+  ipc: host
+  volumes:
+    - hf-cache:/root/.cache/huggingface
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: all
+            capabilities: [gpu]
+
+services:
+  ocr:
+    &lt;&lt;: *vllm
+    ports: ["8001:8000"]
+    command: &gt;
+      --model PaddlePaddle/PaddleOCR-VL-1.6
+      --trust-remote-code
+      --max-num-batched-tokens 16384
+      --no-enable-prefix-caching
+      --mm-processor-cache-gb 0
+      --gpu-memory-utilization 0.25
+
+  embeddings:
+    &lt;&lt;: *vllm
+    ports: ["8002:8000"]
+    command: &gt;
+      --model BAAI/bge-m3
+      --gpu-memory-utilization 0.15
+
+  llm:
+    &lt;&lt;: *vllm
+    ports: ["8003:8000"]
+    command: &gt;
+      --model &lt;open-weight instruct model: about 4B, or a quantised (AWQ) 7–8B&gt;
+      --gpu-memory-utilization 0.50
+
+volumes:
+  hf-cache:</code></pre>
+      <ol start="3">
+        <li><strong>Start it:</strong> <code>docker compose up -d</code>. The first start downloads the model weights, which takes a few minutes.</li>
+        <li><strong>Check it:</strong> <code>curl http://localhost:8001/v1/models</code> should list the OCR model.</li>
+        <li><strong>Send a page:</strong> post an image to <code>http://localhost:8001/v1/chat/completions</code> in the standard OpenAI format with an <code>image_url</code> part. Any OpenAI client library works once you point its base URL at that address.</li>
+      </ol>
+      <h3 id="d-pitfalls">Common pitfalls</h3>
+      <ul>
+        <li><strong>GPU memory:</strong> by default vLLM takes about 90% of the GPU, so the second container fails to start. The <code>--gpu-memory-utilization</code> fractions above split one 24 GB card; they are starting values and need tuning.</li>
+        <li><strong>PDFs:</strong> the models take images, not PDFs. Convert each page to an image first (for example with <code>pdftoppm</code>), or let Docling handle PDFs that already contain text.</li>
+        <li><strong>Full page layout:</strong> calling the OCR model directly reads a page or a region. For full layout parsing with tables, PaddleOCR's own client (<code>paddleocr doc_parser --vl_rec_backend vllm-server</code>) runs a layout step and then calls this same server.</li>
+        <li><strong>Speech:</strong> vLLM can serve Whisper through the transcription endpoint, but check that the image you use includes the audio dependencies; otherwise run Whisper in a separate container.</li>
+        <li><strong>Host memory:</strong> a <code>g6.xlarge</code> has 16 GB of RAM, which is tight for three containers; if they are killed for lack of memory, move to <code>g6.2xlarge</code> (32 GB).</li>
+        <li><strong>Gated models:</strong> some models require accepting a licence on Hugging Face; pass a token to the container as the <code>HF_TOKEN</code> environment variable.</li>
+        <li><strong>Security:</strong> these ports have no authentication. Keep them on a private network or put nginx with an API key in front before exposing anything.</li>
+        <li><strong>Status of this example:</strong> the OCR flags follow the official vLLM recipe for PaddleOCR-VL-1.6; the embeddings and LLM services follow the same pattern and should be verified against the vLLM documentation for the version you pin.</li>
+      </ul>
+
+      <h2 id="d-sources">Sources</h2>
+      <p class="meta">Collected 29 Dec 2026</p>
+      <p>The pages our knowledge base is built on. Several are vendor or blog posts; the labels on each entry say how far to trust it.</p>
+      <h3>OCR models</h3>
+      <ul class="src"><li><a href="https://blog.roboflow.com/best-open-source-ocr-models/" rel="noopener noreferrer">Roboflow: Best open-source OCR models in 2026</a></li><li><a href="https://www.docsumo.com/blog/best-ocr-models" rel="noopener noreferrer">Docsumo: The best OCR models in 2026</a></li><li><a href="https://www.koncile.ai/en/ressources/10-open-source-ocr-tools-you-should-know-about" rel="noopener noreferrer">Koncile: Best open source OCR models 2026</a></li><li><a href="https://www.codesota.com/tasks/document-ocr" rel="noopener noreferrer">CodeSOTA: OCR and document parsing 2026</a></li><li><a href="https://arxiv.org/pdf/2605.27978" rel="noopener noreferrer">ABot-OCR technical report (arXiv)</a></li><li><a href="https://huggingface.co/blog/ocr-open-models" rel="noopener noreferrer">Hugging Face: Supercharge your OCR pipelines with open models</a></li><li><a href="https://huggingface.co/blog/lightonai/lightonocr" rel="noopener noreferrer">LightOnOCR-1B</a></li><li><a href="https://arxiv.org/pdf/2610.25440" rel="noopener noreferrer">Low-resource archival OCR: diacritics case study (arXiv)</a></li><li><a href="https://www.spheron.network/blog/best-open-source-ocr-vlm-self-host-gpu-cloud-2026/" rel="noopener noreferrer">Spheron: Best open-source OCR VLMs to self-host</a></li><li><a href="https://www.spheron.network/blog/deploy-deepseek-ocr-gpu-cloud/" rel="noopener noreferrer">Spheron: Deploy DeepSeek-OCR</a></li></ul>
+      <h3>Serving and Docker</h3>
+      <ul class="src"><li><a href="https://recipes.vllm.ai/PaddlePaddle/PaddleOCR-VL-1.6.md" rel="noopener noreferrer">vLLM recipe: PaddleOCR-VL-1.6</a></li><li><a href="https://recipes.vllm.ai/PaddlePaddle/PaddleOCR-VL" rel="noopener noreferrer">vLLM recipe: PaddleOCR-VL</a></li><li><a href="https://huggingface.co/paddlepaddle/PaddleOCR-VL" rel="noopener noreferrer">PaddleOCR-VL model card</a></li><li><a href="https://docs.vllm.ai/en/stable/deployment/docker.html" rel="noopener noreferrer">vLLM Docker deployment docs</a></li><li><a href="https://discuss.vllm.ai/t/how-to-serve-two-vllm-instance-using-docker/2405" rel="noopener noreferrer">vLLM forum: two instances with Docker</a></li><li><a href="https://dev.to/jovan_chan_9500711396d4e6/vllm-production-setup-2026-nginx-auth-multiple-models-4h50" rel="noopener noreferrer">vLLM production setup with nginx and multiple models</a></li></ul>
+      <h3>Hosting</h3>
+      <ul class="src"><li><a href="https://stackit.com/en/products/compute-engine/stackit-compute-engine-gpu/gpu-models-in-comparison" rel="noopener noreferrer">STACKIT: GPU models in comparison</a></li><li><a href="https://stackit.com/en/products/compute-engine/stackit-compute-engine-gpu" rel="noopener noreferrer">STACKIT Compute Engine GPU</a></li><li><a href="https://www.stackit.de/de/agb/leistungsscheine/stackit-compute-engine-gpu" rel="noopener noreferrer">STACKIT Compute Engine GPU service certificate</a></li><li><a href="https://aws.amazon.com/about-aws/whats-new/2026/05/amazon-ec2-g6-aws-european-sovereign-cloud/" rel="noopener noreferrer">AWS: EC2 G6 in the European Sovereign Cloud</a></li><li><a href="https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/" rel="noopener noreferrer">AWS: Opening the European Sovereign Cloud</a></li><li><a href="https://cloudprice.net/aws/sagemaker?region=eu-central-1" rel="noopener noreferrer">CloudPrice: SageMaker instances in eu-central-1</a></li><li><a href="https://www.truefoundry.com/blog/amazon-sagemaker-ai-pricing-a-detailed-breakdown-and-better-alternative" rel="noopener noreferrer">TrueFoundry: SageMaker pricing breakdown</a></li></ul>
+      <h3>Prices and market</h3>
+      <ul class="src"><li><a href="https://www.hostinger.com/hr/cijene" rel="noopener noreferrer">Hostinger: Croatian price list</a></li><li><a href="https://dondominio.com/en/products/domains/hr" rel="noopener noreferrer">DonDominio: .hr domains</a></li><li><a href="https://www.domene.hr/en/portal/home" rel="noopener noreferrer">domene.hr: .hr registry</a></li><li><a href="https://wpo.hu/en/maintenance" rel="noopener noreferrer">wpo.hu: website maintenance prices</a></li><li><a href="https://www.fiskai.hr/vodic/web-developer/" rel="noopener noreferrer">Fiskai: guide for web developers in Croatia</a></li><li><a href="https://www.layer3labs.io/ai-workflow-audit-cost" rel="noopener noreferrer">Layer3 Labs: AI workflow audit cost</a></li><li><a href="https://aismartventures.com/posts/ai-consulting-costs-for-small-business-what-owner-operators-actually-pay-in-2026/" rel="noopener noreferrer">AI consulting costs for small business (2026)</a></li></ul>
+
+      <h3 id="d-backlog">Research backlog</h3>
+      <ul>
+        <li><strong>Croatian OCR test:</strong> run the top three OCR models on about 50 real pages with č, ć, đ, š and ž – clean scans, poor scans and phone photos – and record the error rate.</li>
+        <li><strong>GPU prices:</strong> STACKIT L40S in region EU01 and EC2 <code>g6.xlarge</code> in Frankfurt, per hour and per month.</li>
+        <li><strong>Licences:</strong> confirm MinerU, GLM-OCR, dots.ocr and DeepSeek-OCR 2 from their repositories.</li>
+        <li><strong>Whisper in vLLM:</strong> check whether the stock image serves Whisper, or needs a separate container.</li>
+        <li><strong>Docker example:</strong> verify the embeddings and LLM flags against the pinned vLLM version, on a real GPU.</li>
+        <li><strong>.hr domains:</strong> registration and renewal prices at Croatian registrars.</li>
+        <li><strong>Competitors:</strong> who offers AI consulting, document digitisation and web services to Croatian businesses, and at what prices.</li>
+      </ul>
+
+      <div class="part">Brand</div>
+      <h2 id="d-brand">Brand and style guide</h2>
+      <p>The rules behind the public site, so that everything we publish sounds and looks like the same company.</p>
+
+      <h3 id="d-name">The name</h3>
+      <p>Adriawise is a play on three words:</p>
+      <ul>
+        <li><strong>Adria</strong> – the Adriatic, where we come from. In the brand it shows up as the one accent colour, Pučina: the deep blue of the open sea.</li>
+        <li><strong>Wise</strong> – experience and judgement, like a wise old adviser. Calm, considered advice instead of hype.</li>
+        <li><strong>Advise</strong> – said aloud, "adriawise" echoes "advise", which is what we do.</li>
+      </ul>
+      <p><strong>Careful with the history:</strong> don't call "adwise" an old spelling of "advise". As far as we know, the Middle English form was "avise", and "adwise" is not a documented spelling. Say the name <em>echoes</em> "advise".</p>
+      <p><strong>When someone asks about the name,</strong> one sentence is enough:</p>
+      <ul>
+        <li><span lang="hr">„Adriawise spaja Jadran i mudrost, a izgovoreno podsjeća na engleski ‚advise‘ – savjetovati.“</span></li>
+        <li>"Adriawise joins the Adriatic and wisdom, and said aloud it sounds like 'advise'."</li>
+      </ul>
+
+      <h3 id="d-voice">Positioning and voice</h3>
+      <p><strong>One sentence:</strong> You know your business. We know IT.</p>
+      <ul>
+        <li><strong>We are IT specialists.</strong> The client brings the knowledge of their industry. We never claim to know their business better than they do.</li>
+        <li><strong>We listen first.</strong> Describe the client's problem in their words before naming any technology.</li>
+        <li><strong>Our value:</strong> IT solutions, including AI, that take routine work off the client so they can focus on what matters to them.</li>
+        <li><strong>Overview first, details on demand.</strong> The public page shows three things we do; everything else sits behind a "details" button. Do not add a new top-level section for each new service.</li>
+        <li><strong>Client emails and calls</strong> follow <a href="#d-writing">Templates → Writing rules</a>.</li>
+        <li><strong>Plain language.</strong> No jargon in client-facing text. If a term is needed, explain it once.</li>
+        <li><strong>No hype and no invented proof.</strong> No superlatives, client counts, percentages or testimonials we cannot back up. Offer a trial on the client's own material instead of a promise.</li>
+        <li><strong>Honest limits.</strong> Where AI is not the right answer, we say so. Compliance advice is not legal advice.</li>
+        <li><strong>Providers stay unnamed in public.</strong> We say "cloud within the EU" and "European sovereign cloud"; provider names belong in these docs and in offers.</li>
+      </ul>
+
+      <h3 id="d-language">Language rules</h3>
+      <div class="scroll"><table>
+        <tr><th>Topic</th><th>We write</th><th>We avoid</th></tr>
+        <tr><td>Company name</td><td>Adriawise (lowercase only inside the logo)</td><td>AdriaWise, Adria Wise, ADRIAWISE</td></tr>
+        <tr><td>Addressing the client (HR)</td><td>formal, capitalised: Vi, Vas, Vaš</td><td>ti, vi in lower case</td></tr>
+        <tr><td>AI (HR)</td><td>"umjetna inteligencija" on first mention, then "AI"</td><td>UI, A.I.</td></tr>
+        <tr><td>Web terms (HR)</td><td>web-stranica, e-pošta, u oblaku, poslužitelj, izvješće</td><td>web stranica, mail, cloud, server, report</td></tr>
+        <tr><td>Model terms (HR)</td><td>model otvorenih težina, suvereni oblak, usklađenost s propisima</td><td>open-weight model, sovereign cloud, compliance (untranslated)</td></tr>
+        <tr><td>What we do</td><td>digitalno unapređujemo, pojednostavljujemo, automatiziramo / improve digitally, simplify, automate</td><td>uska grla and bottlenecks (they overpromise and read badly in Croatian), revolucija, transformacija, disruption</td></tr>
+        <tr><td>Prices</td><td>"od 600 €", space before €, "bez PDV-a"; "prema ponudi" when scope decides</td><td>fixed prices for scope-dependent work</td></tr>
+        <tr><td>Numbers</td><td>decimal comma in Croatian (1,5), decimal point in English (1.5)</td><td>mixing the two</td></tr>
+        <tr><td>Dash</td><td>en dash with spaces ( – )</td><td>em dash, double hyphen</td></tr>
+        <tr><td>Languages</td><td>Croatian first, English second; every public text exists in both</td><td>Croatian-only or English-only public pages</td></tr>
+      </table></div>
+
+      <h3 id="d-colours">Colours</h3>
+      <p>Black and white carry the page; one accent, <strong>Pučina</strong> – the deep blue of the open Adriatic – marks what matters. Use the token names; the swatches show the current theme.</p>
+      <div class="sw">
+        <div><i style="background:var(--bg)"></i><b>Background</b><span>--bg · #ffffff / #0c0c0c</span></div>
+        <div><i style="background:var(--ink)"></i><b>Ink</b><span>--ink · #0b0b0b / #efefed</span></div>
+        <div><i style="background:var(--accent)"></i><b>Pučina</b><span>--accent · #1c5fae / #7fb2f0</span></div>
+        <div><i style="background:#7fb2f0"></i><b>Pučina, light</b><span>--band-accent · #7fb2f0</span></div>
+        <div><i style="background:#0b0b0b"></i><b>Band</b><span>--band · #0b0b0b / #181818</span></div>
+        <div><i style="background:#f5f5f3"></i><b>Drawing paper</b><span>--soft · #f5f5f3 / #131313</span></div>
+      </div>
+      <ul>
+        <li><strong>One accent, as a fill or a mark:</strong> the highlighted word in the headline, the "book a call" block, the contact section, tags, link underlines and the ruler marker. Never add a second accent colour.</li>
+        <li><strong>Text on Pučina is white.</strong> In dark mode the accent switches to the light shade, with black text on it.</li>
+        <li><strong>On the black band</strong> (the four steps) the numbers use the light shade; the dark blue does not read there.</li>
+        <li><strong>Contrast:</strong> text on accent fills meets WCAG AA (4.5:1) or better. Check any new colour pair before using it.</li>
+        <li><strong>Dark mode</strong> follows the visitor's system setting; the ◐ button in the header overrides it.</li>
+      </ul>
+
+      <h3 id="d-type">Typography</h3>
+      <div class="scroll"><table>
+        <tr><th>Role</th><th>Font</th><th>Use</th></tr>
+        <tr><td>Display</td><td>Helvetica Neue, then Helvetica, then Arial; bold, tight tracking</td><td>headings, logo wordmark, large step numbers, readout values</td></tr>
+        <tr><td>Label</td><td>DIN – DIN Alternate on Apple devices, Bahnschrift on Windows; uppercase, wide tracking</td><td>section labels, navigation, buttons, tags, table headings, prices, the footer title block</td></tr>
+        <tr><td>Body</td><td>system font, 17px, line height 1.6</td><td>running text, at most about 60 characters per line</td></tr>
+        <tr><td>Numbers</td><td>tabular figures everywhere</td><td>prices, step numbers and readouts line up in columns</td></tr>
+      </table></div>
+      <p>We use system fonts only. Loading fonts from a third party sends visitor data to that party, which does not fit a company that advises on GDPR. Devices without DIN or Helvetica (most Android phones) fall back to their system font; layouts are tested with that fallback.</p>
+
+      <h3 id="d-logo">Logo</h3>
+      <div class="demo">
+        <span class="logo big" style="margin:0"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32"/><circle cx="16" cy="16" r="7.5"/><path d="M16 3v26M3 16h26"/></svg><span>adriawise</span></span>
+      </div>
+      <ul>
+        <li><strong>The mark:</strong> a Pučina square with a white registration mark – a circle crossed by two lines, the sign used on technical drawings to line parts up exactly. It stands for precision. The same file is the favicon.</li>
+        <li><strong>The wordmark:</strong> lowercase "adriawise" in ink, display font, bold, tight tracking.</li>
+        <li><strong>Square corners.</strong> Do not round the mark, recolour it outside the theme colours, stretch it or place it on a busy photo.</li>
+        <li><strong>Clear space:</strong> keep at least half the mark's width free on every side.</li>
+      </ul>
+
+      <h3 id="d-components">Components</h3>
+      <div class="demo">
+        <a class="btn" href="#d-components">Primary action</a>
+        <span class="tag" style="margin:0">Tag</span>
+        <span class="eyebrow" style="margin:0">(02) Section label</span>
+        <span class="co">1</span>
+      </div>
+      <ul>
+        <li><strong>Grid:</strong> 12 columns on desktop, 4 on phones (below 900px). Square corners, no shadows, 2px rules between sections.</li>
+        <li><strong>Section label:</strong> the section number in brackets and a short name in the label font, such as "(03) Kako radimo". Numbers follow the page order.</li>
+        <li><strong>Hero grid:</strong> the page's own columns drawn as a faint drawing grid with a small fixed figure. Near the pointer the nodes get centre marks and link to each other in the accent colour, and a zone readout (such as "D9") follows the pointer. Nothing moves on its own.</li>
+        <li><strong>Ruler:</strong> a scale under the header; its marker shows how far down the page the reader is.</li>
+        <li><strong>Steps band:</strong> the four steps on a black band under a dimension line. Only for steps that really happen in order.</li>
+        <li><strong>Readouts and chart:</strong> input, what we measure and output, next to a before-and-after chart. The chart stays labelled "Ilustracija / Illustration" until we have measured data from a client who agrees to publish it.</li>
+        <li><strong>Cards:</strong> no box, just a strong top rule – 6px for the three main services, 2px otherwise.</li>
+        <li><strong>Drawing paper with callouts:</strong> a fine grid background with numbered circles, for parallel options such as the compliance services.</li>
+        <li><strong>Parts list:</strong> the price list, numbered 01, 02 … with the price right-aligned in the label font and the unit underneath. Always start with "od" and keep the VAT note below the list.</li>
+        <li><strong>Contact block:</strong> the one full-width accent section on the page.</li>
+        <li><strong>Title block:</strong> the legal details in the footer, laid out like the title block of a technical drawing.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Adriawise handbook · internal and confidential</p>
+  </div>
+</footer>
+
+<script>
+const root = document.documentElement;
+document.getElementById('theme').onclick = () => {
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.theme = root.dataset.theme; } catch (e) {}
+};
+
+const mark = () => document.querySelectorAll('.toc a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === location.hash));
+addEventListener('hashchange', mark); mark();
+
+const tocbox = document.querySelector('.tocbox');
+const narrow = matchMedia('(max-width: 860px)');
+if (narrow.matches) tocbox.open = false;
+tocbox.addEventListener('click', e => { if (e.target.tagName === 'A' && narrow.matches) tocbox.open = false; });
+
+document.querySelectorAll('.copy').forEach(b => b.onclick = () => {
+  const t = b.closest('.tpl > div').querySelector('.t');
+  const done = label => { b.textContent = label; setTimeout(() => b.textContent = 'Copy', 1500); };
+  const select = () => { getSelection().selectAllChildren(t); done('Press Ctrl+C'); };
+  navigator.clipboard ? navigator.clipboard.writeText(t.innerText).then(() => done('Copied'), select) : select();
+});
+</script>
+</body>
+</html>

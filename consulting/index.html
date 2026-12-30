@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adriawise – savjetovanje o umjetnoj inteligenciji i prisutnost na internetu</title>
+<meta name="description" content="Adriawise je savjetodavna tvrtka: analiziramo poslovne procese i digitalno ih unapređujemo – umjetnom inteligencijom i IT rješenjima, u skladu s propisima i s podacima u EU-u. Uz to gradimo i održavamo Vašu prisutnost na internetu.">
+<script>try{var t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231c5fae'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='none' stroke='%23ffffff' stroke-width='2.6'/%3E%3Cpath d='M16 3v26M3 16h26' stroke='%23ffffff' stroke-width='2.6'/%3E%3C/svg%3E">
+<style>
+/* Style: precise and engineered. Three sources, one system:
+   – Swiss grid (skeleton): white and black, large tight headings, visible column grid, solid blocks, square corners.
+   – Measurement (analysis): a ruler under the header, readouts, a before-and-after chart, tabular numbers.
+   – Technical drawing (detail): DIN lettering, centre-marked nodes, a dimension line, a title block.
+   One accent, Pučina (deep Adriatic blue), for solid blocks, marks and underlines; a lighter shade of it on dark backgrounds.
+   System fonts only: no third-party requests. Brand rules live in the internal handbook > Brand. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff;
+  --soft:#f5f5f3;       /* drawing-paper panels */
+  --pgrid:#e4e4e0;      /* drawing-paper grid */
+  --ink:#0b0b0b;
+  --muted:#555555;
+  --line:#dddddd;
+  --grid:#ececec;       /* hero column lines */
+  --rule:#0b0b0b;       /* strong rules */
+  --accent:#1c5fae;     /* Pučina, deep Adriatic blue: blocks, marks and link underlines */
+  --on-accent:#ffffff;  /* text on accent blocks */
+  --band-accent:#7fb2f0; /* lighter shade for accent text on the black band (and the accent in dark mode) */
+  --band:#0b0b0b;       /* the four-steps band */
+  --on-band:#ffffff;
+  --band-muted:#a6a6a6;
+  --band-line:#333333;
+  --header:rgba(255,255,255,.95);
+  --display:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --din:"DIN Alternate","Bahnschrift","DIN 2014","D-DIN","Helvetica Neue",Arial,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --hh:84px;            /* sticky header height, for anchor offsets */
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--accent:#7fb2f0;--on-accent:#0b0b0b;--band-accent:#7fb2f0;--bg:#0c0c0c;--soft:#131313;--pgrid:#202020;--ink:#efefed;--muted:#a3a3a3;--line:#2c2c2c;--grid:#1b1b1b;--rule:#efefed;--band:#181818;--on-band:#efefed;--band-muted:#9a9a9a;--band-line:#333333;--header:rgba(12,12,12,.94)}}
+:root[data-theme="dark"]{color-scheme:dark;--accent:#7fb2f0;--on-accent:#0b0b0b;--band-accent:#7fb2f0;--bg:#0c0c0c;--soft:#131313;--pgrid:#202020;--ink:#efefed;--muted:#a3a3a3;--line:#2c2c2c;--grid:#1b1b1b;--rule:#efefed;--band:#181818;--on-band:#efefed;--band-muted:#9a9a9a;--band-line:#333333;--header:rgba(12,12,12,.94)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hh)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:17px/1.6 var(--body);color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+.wrap{max-width:1140px;margin:0 auto;padding:0 32px}
+a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,10.5vw,6.2rem);line-height:.94;letter-spacing:-.05em;max-width:11.5ch;margin-bottom:.5em}
+/* the block starts below the line above, so it never covers that line's descenders */
+h1 em{font-style:normal;color:var(--on-accent);padding:0 .06em;background:linear-gradient(transparent .17em,var(--accent) .17em,var(--accent) calc(100% - .06em),transparent calc(100% - .06em));-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h2{font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.02;letter-spacing:-.045em;max-width:20ch}
+h3{font-size:1.2rem;line-height:1.2;letter-spacing:-.02em}
+p{margin:0 0 1em}
+.lead{font-size:1.15rem;line-height:1.45;color:var(--muted);max-width:56ch}
+.eyebrow{font:700 .74rem/1.3 var(--din);letter-spacing:.12em;text-transform:uppercase;margin:0 0 1.4em}
+.ln{font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:5px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* header + ruler */
+header{position:sticky;top:0;z-index:5;background:var(--header);backdrop-filter:blur(8px)}
+header .wrap{display:flex;align-items:center;gap:8px 14px;min-height:62px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 1.3rem var(--display);letter-spacing:-.05em;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo svg{width:26px;height:26px;flex:none}
+.logo rect{fill:var(--accent)}
+.logo circle,.logo path{fill:none;stroke:var(--on-accent);stroke-width:2.6}
+nav{display:flex;gap:24px;margin-right:8px}
+nav a{font:700 .76rem var(--din);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;padding:8px 0}
+nav a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:6px}
+.hbtn{font:700 .74rem var(--din);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--ink);padding:0 12px;min-height:36px;min-width:36px;display:inline-grid;place-items:center;color:var(--ink);background:none;cursor:pointer}
+.hbtn.solid{background:var(--ink);color:var(--bg)}
+.hbtn:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ruler{position:relative;display:flex;height:20px;overflow:hidden;border-top:1px solid var(--line);border-bottom:2px solid var(--rule);
+  background-image:repeating-linear-gradient(90deg,var(--muted) 0 1px,transparent 1px 10px),repeating-linear-gradient(90deg,var(--muted) 0 1px,transparent 1px 50px),repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 100px);
+  background-size:100% 4px,100% 8px,100% 14px;background-position:0 100%;background-repeat:no-repeat}
+.ruler span{flex:0 0 100px;font:700 .56rem/1 var(--din);color:var(--muted);padding:3px 0 0 4px}
+/* the orange marker on the ruler reads how far down the page you are (where supported) */
+.ruler i{position:absolute;top:0;left:0;border:5px solid transparent;border-bottom:0;border-top:8px solid var(--accent)}
+@supports (animation-timeline:scroll()){.ruler i{animation:read linear both;animation-timeline:scroll(root)}}
+@keyframes read{to{left:calc(100% - 10px)}}
+
+/* sections */
+main>section{padding:96px 0}
+main>section+section{border-top:2px solid var(--rule)}
+.sh{display:grid;grid-template-columns:3fr 9fr;gap:0 24px;margin-bottom:44px}
+.sh .eyebrow{padding-top:.95em}
+.sh>:not(.eyebrow){grid-column:2}
+.sh .lead{margin:0}
+.note{font-size:.9rem;color:var(--muted);margin-top:24px;max-width:75ch}
+
+/* hero: the page grid, drawn by the canvas */
+main>section.hero{position:relative;overflow:hidden;padding:44px 0 0}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative}
+.hero .eyebrow{margin-bottom:52px}
+.hrow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end}
+.htxt{grid-column:1/7;padding-bottom:36px}
+.htxt .lead{color:var(--ink);font-weight:500;margin-bottom:18px}
+.cta{grid-column:9/13;background:var(--accent);color:var(--on-accent);text-decoration:none;padding:20px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;font:700 1.4rem/1.1 var(--display);letter-spacing:-.03em}
+.cta b{font-size:3rem;line-height:1;align-self:flex-end;transition:transform .2s}
+.cta:hover b{transform:translateX(6px)}
+
+/* cards */
+.grid{display:grid;gap:28px 24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{border-top:2px solid var(--rule);padding-top:14px;display:flex;flex-direction:column}
+.card p{color:var(--muted);font-size:.97rem;margin:0}
+.svc{counter-reset:c}
+.card.big{border-top-width:6px}
+.card.big::before{counter-increment:c;content:"2." counter(c);font:700 .78rem var(--din);letter-spacing:.08em}
+.card.big h3{font-size:1.4rem;margin:22px 0 8px}
+.card .more{margin-top:auto;padding-top:18px}
+.tag{align-self:flex-start;font:700 .66rem/1.2 var(--din);letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:var(--on-accent);padding:4px 8px;margin-bottom:12px}
+
+/* details on demand */
+.dig{margin-top:32px}
+.dig>summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:700 .76rem var(--din);text-transform:uppercase;letter-spacing:.12em;border:1.5px solid var(--ink);padding:0 16px;cursor:pointer;list-style:none}
+.dig>summary::-webkit-details-marker{display:none}
+.dig>summary::before{content:"+";font-size:1.1rem;line-height:1}
+.dig[open]>summary::before{content:"\2013"}
+.dig>summary:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.dig>.grid,.dig>.cols,.dig>.plist{margin-top:32px}
+
+/* how we work: the steps band with a dimension line */
+.band{background:var(--band);color:var(--on-band);padding:34px 0 44px;margin-bottom:56px}
+.dim{position:relative;height:18px;margin-bottom:30px;border:solid var(--on-band);border-width:0 1px;background:linear-gradient(var(--on-band),var(--on-band)) 0 50%/100% 1px no-repeat}
+.dim::before,.dim::after{content:"";position:absolute;top:calc(50% - 4.5px);border:4.5px solid transparent}
+.dim::before{left:0;border-left:0;border-right:9px solid var(--on-band)}
+.dim::after{right:0;border-right:0;border-left:9px solid var(--on-band)}
+.dim span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--band);padding:0 10px;font:700 .7rem/1.2 var(--din);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.steps li{padding:0 20px;border-left:1px solid var(--band-line)}
+.steps li:first-child{border-left:0;padding-left:0}
+.steps .n{display:block;font:700 3.4rem/1 var(--display);letter-spacing:-.06em;color:var(--band-accent)}
+.steps h3{margin:16px 0 6px;color:var(--on-band)}
+.steps p{color:var(--band-muted);font-size:.95rem;margin:0}
+
+/* how we work: readouts and the before-and-after chart */
+.measure{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px}
+.reads{margin:0;border-top:2px solid var(--rule)}
+.reads div{padding:16px 0;border-bottom:1px solid var(--line)}
+.reads dt{font:700 .7rem var(--din);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.reads dd{margin:2px 0 0;font:700 1.25rem/1.25 var(--display);letter-spacing:-.02em}
+.chart{margin:0;border:1px solid var(--line);padding:16px 18px 14px}
+.ch{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font:700 .7rem var(--din);letter-spacing:.12em;text-transform:uppercase}
+.ch span:last-child{color:var(--muted)}
+.axis{font:700 .62rem var(--din);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
+.axis.r{text-align:right;margin:6px 0 0}
+.chart svg{display:block;width:100%;height:170px;overflow:visible}
+.chart path{fill:none;vector-effect:non-scaling-stroke}
+.chart .g{stroke:var(--grid)}
+.chart .ax{stroke:var(--ink)}
+.chart .mk{stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4}
+.chart .before{stroke:var(--muted);stroke-width:2}
+.chart .same{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4}
+.chart .after{stroke:var(--ink);stroke-width:3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.82rem;color:var(--muted);margin:12px 0 0}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:7px}
+.l1{background:var(--muted)}
+.l2{background:repeating-linear-gradient(90deg,var(--muted) 0 4px,transparent 4px 7px)}
+.l3{background:var(--ink)}
+.l4{background:var(--accent)}
+
+/* compliance: drawing paper with numbered callouts */
+.paper{background-color:var(--soft);background-image:linear-gradient(var(--pgrid) 1px,transparent 1px),linear-gradient(90deg,var(--pgrid) 1px,transparent 1px);background-size:24px 24px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.cols>div{background:var(--bg);border:1px solid var(--rule);padding:22px}
+.cols p{color:var(--muted);font-size:.97rem;margin:0}
+.cols .tag{display:inline-block}
+.co{display:grid;place-items:center;width:32px;height:32px;border:1.5px solid var(--ink);border-radius:50%;font:700 .9rem var(--din);margin-bottom:14px}
+
+/* web: price list as a parts list */
+.plist{border-top:2px solid var(--rule);counter-reset:p}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.row::before{counter-increment:p;content:counter(p,decimal-leading-zero);font:700 .9rem var(--din);color:var(--muted)}
+.row h3{margin:0 0 .2em}
+.row p{margin:0;color:var(--muted);font-size:.97rem;max-width:62ch}
+.row .tag{display:inline-block;margin:0 0 8px}
+.row .price{font:700 1.3rem var(--din);text-align:right;white-space:nowrap;color:var(--ink)}
+.row .price small{display:block;font:400 .78rem var(--body);color:var(--muted);white-space:normal}
+
+/* about */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+ul.plain{list-style:none;padding:0;margin:0;border-top:6px solid var(--rule);counter-reset:u}
+ul.plain li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:16px 0;border-bottom:1px solid var(--line)}
+ul.plain li::before{counter-increment:u;content:counter(u,decimal-leading-zero);font:700 .85rem/1.9 var(--din);color:var(--muted);grid-row:span 2}
+ul.plain strong{font-family:var(--display);font-size:1.1rem;letter-spacing:-.02em}
+ul.plain span{color:var(--muted);font-size:.97rem}
+
+/* contact: the one large orange block */
+main>section.contact{background:var(--accent);color:var(--on-accent)}
+.contact .lead{color:var(--on-accent)}
+.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--on-accent);color:var(--accent);text-decoration:none;font:700 .8rem var(--din);letter-spacing:.12em;text-transform:uppercase;padding:0 22px}
+.btn:hover{background:transparent;color:var(--on-accent);box-shadow:inset 0 0 0 2px var(--on-accent)}
+.contact dl{display:flex;flex-wrap:wrap;gap:14px 44px;margin:40px 0 0;padding-top:20px;border-top:2px solid var(--on-accent)}
+.contact dt{font:700 .7rem var(--din);letter-spacing:.12em;text-transform:uppercase}
+.contact dd{margin:0;font-weight:700}
+.contact :focus-visible{outline-color:var(--on-accent)}
+
+/* footer: legal details as a drawing title block */
+footer{padding:40px 0 48px;border-top:2px solid var(--rule)}
+.tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:0;background:var(--rule);border:1.5px solid var(--rule)}
+.tb div{background:var(--bg);padding:8px 12px}
+.tb .w{grid-column:span 2}
+.tb dt{font:700 .6rem var(--din);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tb dd{margin:2px 0 0;font:700 .88rem var(--din);overflow-wrap:anywhere}
+.fl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin:14px 0 0;font-size:.82rem;color:var(--muted)}
+
+/* smaller screens */
+@media(max-width:900px){
+  :root{--hh:118px}
+  nav{order:5;width:100%;overflow-x:auto;padding-bottom:6px}
+  .hrow{grid-template-columns:minmax(0,1fr)}
+  .htxt,.cta{grid-column:1/-1}
+  .cta{min-height:120px}
+  .measure{grid-template-columns:minmax(0,1fr)}
+  .split{grid-template-columns:minmax(0,1fr);gap:40px}
+}
+@media(max-width:760px){
+  main>section{padding:64px 0}
+  .wrap{padding:0 20px}
+  .sh{grid-template-columns:minmax(0,1fr);margin-bottom:32px}
+  .sh>:not(.eyebrow){grid-column:1}
+  .sh .eyebrow{padding-top:0}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}
+  .steps li:nth-child(3){border-left:0;padding-left:0}
+  .steps .n{font-size:2.6rem}
+  .tb{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .row{grid-template-columns:36px minmax(0,1fr)}
+  .row .price{grid-column:2;text-align:left;margin-top:6px}
+}
+@media(max-width:480px){
+  .wrap{padding:0 16px}
+  header .wrap{gap:6px}
+  nav{gap:12px;justify-content:space-between}
+  nav a{font-size:.7rem;letter-spacing:.05em}
+  .logo{font-size:1.15rem;gap:8px}
+  .logo svg{width:22px;height:22px}
+  .hbtn{padding:0 9px}
+  .hero .eyebrow{margin-bottom:36px}
+  .steps li{padding:0 12px}
+  .steps h3{font-size:1.05rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Adriawise"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32"/><circle cx="16" cy="16" r="7.5"/><path d="M16 3v26M3 16h26"/></svg><span>adriawise</span></a>
+    <nav>
+      <a href="#usluge" data-en="Services">Usluge</a>
+      <a href="#ai" data-en="How we work">Kako radimo</a>
+      <a href="#onama" data-en="About us">O nama</a>
+      <a href="#kontakt" data-en="Contact">Kontakt</a>
+    </nav>
+    <!-- Placeholder: portal još ne postoji. Zamijenite #[PORTAL_URL] stvarnom adresom. -->
+    <a class="hbtn solid" href="#[PORTAL_URL]" data-en="Portal">Portal</a>
+    <button id="lang" class="hbtn" type="button" aria-label="Promijeni jezik / Change language">EN</button>
+    <button id="theme" class="hbtn" type="button" aria-label="Svijetla ili tamna tema / Light or dark theme">◐</button>
+  </div>
+  <div class="ruler" aria-hidden="true"><i></i><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span></div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow" data-en="(01) AI / Compliance / Web">(01) Umjetna inteligencija / Usklađenost / Web</div>
+    <h1 data-en="We improve the way you work, <em>digitally</em>."><em>Digitalno</em> unapređujemo način na koji radite.</h1>
+    <div class="hrow">
+      <div class="htxt">
+        <p class="lead" data-en="We find where AI and IT solutions can save you time – and help you put them in place.">Pronalazimo gdje Vam umjetna inteligencija i IT rješenja mogu uštedjeti vrijeme – i pomažemo ih uvesti.</p>
+        <a class="ln" href="#ai" data-en="How we work ↓">Kako radimo ↓</a>
+      </div>
+      <a class="cta" href="#kontakt"><span data-en="Book an introductory call">Dogovorite uvodni razgovor</span><b aria-hidden="true">→</b></a>
+    </div>
+  </div>
+</section>
+
+<section id="usluge">
+  <div class="wrap">
+    <div class="sh">
+      <div class="eyebrow" data-en="(02) What we do">(02) Što radimo</div>
+      <h2 data-en="Three areas, one partner">Tri područja, jedan partner</h2>
+    </div>
+    <div class="grid svc">
+      <div class="card big">
+        <h3 data-en="AI for your business">AI za Vaše poslovanje</h3>
+        <p data-en="Less manual work, for example when digitising documents.">Manje ručnog rada, primjerice pri digitalizaciji dokumenata.</p>
+        <a class="more ln" href="#ai" data-en="How we work">Kako radimo</a>
+      </div>
+      <div class="card big">
+        <h3 data-en="Secure and compliant">Sigurno i u skladu s propisima</h3>
+        <p data-en="AI in line with the GDPR, with your data in the EU.">AI u skladu s GDPR-om, s podacima u EU-u.</p>
+        <a class="more ln" href="#uskladenost" data-en="Compliance">Usklađenost</a>
+      </div>
+      <div class="card big">
+        <h3 data-en="Web and IT infrastructure">Web i IT infrastruktura</h3>
+        <p data-en="Website, domain, email and hosting in one place.">Stranica, domena, e-pošta i hosting na jednome mjestu.</p>
+        <a class="more ln" href="#web" data-en="Services and prices">Usluge i cijene</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="wrap">
+    <div class="sh">
+      <div class="eyebrow" data-en="(03) How we work">(03) Kako radimo</div>
+      <h2 data-en="Four steps to a solution that works">Četiri koraka do rješenja koje radi</h2>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <div class="dim"><span data-en="From analysis to implementation">Od analize do provedbe</span></div>
+      <ol class="steps">
+        <li><span class="n">01</span><h3 data-en="Analysis">Analiza</h3><p data-en="We look at how the work is really done.">Gledamo kako se posao stvarno odvija.</p></li>
+        <li><span class="n">02</span><h3 data-en="Opportunities">Prilike</h3><p data-en="We find what can be simplified or automated.">Pronalazimo što se može pojednostaviti ili automatizirati.</p></li>
+        <li><span class="n">03</span><h3 data-en="Plan">Plan</h3><p data-en="Measures by priority, with benefits, costs and risks.">Mjere po prioritetu, s koristima, troškovima i rizicima.</p></li>
+        <li><span class="n">04</span><h3 data-en="Implementation">Provedba</h3><p data-en="We put it in place and measure the effect.">Uvodimo rješenje i mjerimo učinak.</p></li>
+      </ol>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="measure">
+      <dl class="reads">
+        <div><dt data-en="Input">Ulaz</dt><dd data-en="Your processes and know-how">Vaši procesi i znanje</dd></div>
+        <div><dt data-en="We measure">Mjerimo</dt><dd data-en="Time · errors · cost">Vrijeme · pogreške · trošak</dd></div>
+        <div><dt data-en="Output">Izlaz</dt><dd data-en="A plan with priorities">Plan s prioritetima</dd></div>
+      </dl>
+      <figure class="chart">
+        <figcaption class="ch"><span data-en="We measure before and after">Mjerimo prije i poslije</span><span data-en="Illustration">Ilustracija</span></figcaption>
+        <p class="axis" data-en="↑ Time per task">↑ Vrijeme po zadatku</p>
+        <svg viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
+          <path class="g" d="M0 40H400M0 80H400M0 120H400"/>
+          <path class="mk" d="M200 0V159"/>
+          <path class="before" d="M1 52 40 48 80 56 120 50 160 54 200 51"/>
+          <path class="same" d="M200 51 240 49 280 55 320 50 360 53 400 50"/>
+          <path class="after" d="M200 51 240 82 280 92 320 88 360 91 400 89"/>
+          <path class="ax" d="M1 0V159H400"/>
+        </svg>
+        <p class="axis r" data-en="Weeks →">Tjedni →</p>
+        <p class="legend"><span><i class="l1"></i><span data-en="Measured before">Izmjereno prije</span></span><span><i class="l4"></i><span data-en="Rollout">Uvođenje</span></span><span><i class="l3"></i><span data-en="After rollout">Nakon uvođenja</span></span><span><i class="l2"></i><span data-en="Without the change">Bez promjene</span></span></p>
+      </figure>
+    </div>
+    <p class="note" data-en="Priced by scope. The introductory call is free.">Cijena ovisi o opsegu. Uvodni je razgovor besplatan.</p>
+    <details class="dig" id="rjesenja">
+      <summary data-en="Example solutions">Primjeri rješenja</summary>
+      <div class="grid">
+        <div class="card">
+          <span class="tag" data-en="A common problem">Čest problem</span>
+          <h3 data-en="Document digitisation">Digitalizacija dokumenata</h3>
+          <p data-en="Scans and photos become searchable text, tables included.">Skenirani dokumenti i fotografije postaju pretraživ tekst, zajedno s tablicama.</p>
+        </div>
+        <div class="card">
+          <h3 data-en="Data extraction">Izdvajanje podataka</h3>
+          <p data-en="Amounts, dates and tax IDs straight into your spreadsheet or ERP.">Iznosi, datumi i OIB-ovi izravno u Vašu tablicu ili ERP.</p>
+        </div>
+        <div class="card">
+          <h3 data-en="Document search">Pretraživanje dokumenata</h3>
+          <p data-en="Ask in plain language, get an answer with its source.">Pitate običnim jezikom, a odgovor dobivate s izvorom.</p>
+        </div>
+        <div class="card">
+          <h3 data-en="Speech to text">Prijepis govora</h3>
+          <p data-en="Meetings and calls as text and summaries, in Croatian too.">Sastanci i pozivi kao tekst i sažetak, i na hrvatskom.</p>
+        </div>
+        <div class="card">
+          <h3 data-en="Personal data protection">Zaštita osobnih podataka</h3>
+          <p data-en="Names and tax IDs redacted before further processing.">Imena i OIB-ovi prikriveni prije daljnje obrade.</p>
+        </div>
+        <div class="card">
+          <h3 data-en="Sorting and translation">Razvrstavanje i prijevod</h3>
+          <p data-en="Mail and documents reach the right person, translated where needed.">Pošta i dokumenti stižu pravoj osobi, prema potrebi prevedeni.</p>
+        </div>
+      </div>
+      <p class="note" data-en="Priced by quote. We start with a trial on a sample of your documents.">Cijena prema ponudi. Počinjemo probom na uzorku Vaših dokumenata.</p>
+    </details>
+  </div>
+</section>
+
+<section id="uskladenost" class="paper">
+  <div class="wrap">
+    <div class="sh">
+      <div class="eyebrow" data-en="(04) Compliance &amp; AI hosting">(04) Usklađenost i AI hosting</div>
+      <h2 data-en="Compliant, and under your control">Usklađeno s propisima, pod Vašim nadzorom</h2>
+      <p class="lead" data-en="Personal data, regulations and where your data ends up – sorted before it becomes a problem.">Osobni podaci, propisi i pitanje gdje Vaši podaci završavaju – riješeno prije nego što postane problem.</p>
+    </div>
+    <details class="dig">
+      <summary data-en="What we offer">Što nudimo</summary>
+      <div class="cols">
+        <div>
+          <span class="co">1</span>
+          <h3 data-en="Regulatory compliance">Usklađenost s propisima</h3>
+          <p data-en="GDPR, the EU AI Act and your industry's rules: what you may do, where, and how to document it.">GDPR, Akt o umjetnoj inteligenciji i pravila Vaše djelatnosti: što smijete, gdje i kako to dokumentirati.</p>
+        </div>
+        <div>
+          <span class="co">2</span>
+          <h3 data-en="AI on your own hardware">AI na Vašoj opremi</h3>
+          <p data-en="Choosing the model and hardware, and a setup your team can maintain itself.">Odabir modela i opreme te postava koju Vaš tim može sam održavati.</p>
+        </div>
+        <div>
+          <span class="co">3</span>
+          <span class="tag" data-en="Data stays in the EU">Podaci ostaju u EU-u</span>
+          <h3 data-en="Managed AI hosting">Upravljani AI hosting</h3>
+          <p data-en="A model just for you, in a cloud within the EU or a European sovereign cloud – depending on your requirements.">Model samo za Vas, u oblaku unutar EU-a ili u europskom suverenom oblaku – ovisno o Vašim zahtjevima.</p>
+        </div>
+      </div>
+      <p class="note" data-en="Priced by quote. Compliance advice does not replace legal advice.">Cijena prema ponudi. Savjetovanje o usklađenosti ne zamjenjuje pravni savjet.</p>
+    </details>
+  </div>
+</section>
+
+<section id="web">
+  <div class="wrap">
+    <div class="sh">
+      <div class="eyebrow" data-en="(05) Web">(05) Web</div>
+      <h2 data-en="Everything for your web presence, in one place">Sve za Vaš web na jednome mjestu</h2>
+      <p class="lead" data-en="One partner instead of five suppliers.">Jedan partner umjesto pet dobavljača.</p>
+    </div>
+    <details class="dig">
+      <summary data-en="Services and prices">Usluge i cijene</summary>
+      <div class="plist">
+        <div class="row">
+          <div><h3 data-en="Website creation">Izrada web-stranice</h3>
+          <p data-en="A fast, tailored site for every device.">Brza stranica po mjeri, za sve uređaje.</p></div>
+          <p class="price" data-en="from 600 € <small>one-off, depending on scope</small>">od 600 € <small>jednokratno, ovisno o opsegu</small></p>
+        </div>
+        <div class="row">
+          <div><h3 data-en="Hosting">Hosting</h3>
+          <p data-en="SSL, backups and uptime monitoring.">SSL, sigurnosne kopije i nadzor dostupnosti.</p></div>
+          <p class="price" data-en="from 10 € <small>/ month</small>">od 10 € <small>mjesečno</small></p>
+        </div>
+        <div class="row">
+          <div><h3 data-en="Domain management">Upravljanje domenama</h3>
+          <p data-en="Registration, renewals and DNS.">Registracija, obnova i DNS postavke.</p></div>
+          <p class="price" data-en="from 25 € <small>/ year per domain</small>">od 25 € <small>godišnje po domeni</small></p>
+        </div>
+        <div class="row">
+          <div><h3 data-en="Maintenance">Održavanje</h3>
+          <p data-en="Updates, changes and quick help.">Ažuriranja, izmjene i brza pomoć.</p></div>
+          <p class="price" data-en="from 40 € <small>/ month</small>">od 40 € <small>mjesečno</small></p>
+        </div>
+        <div class="row">
+          <div><h3 data-en="Business email">Poslovna e-pošta</h3>
+          <p data-en="Addresses on your own domain.">Adrese na Vašoj domeni.</p></div>
+          <p class="price" data-en="from 3 € <small>/ month per mailbox</small>">od 3 € <small>mjesečno po sandučiću</small></p>
+        </div>
+        <div class="row">
+          <div><h3 data-en="Data storage">Pohrana podataka</h3>
+          <p data-en="Secure storage and file sharing.">Sigurna pohrana i dijeljenje datoteka.</p></div>
+          <p class="price" data-en="from 5 € <small>/ month for 100 GB</small>">od 5 € <small>mjesečno za 100 GB</small></p>
+        </div>
+        <div class="row">
+          <div><span class="tag" data-en="For advanced users">Za napredne korisnike</span>
+          <h3 data-en="Lightweight cloud platform">Jednostavna platforma u oblaku</h3>
+          <p data-en="A home for your apps, without running the infrastructure.">Okruženje za Vaše aplikacije, bez brige o infrastrukturi.</p>
+          <p><a class="ln" href="#[PORTAL_URL]" data-en="Platform portal (coming soon)">Portal platforme (uskoro)</a></p></div>
+          <p class="price" data-en="from 20 € <small>/ month, depending on resources</small>">od 20 € <small>mjesečno, ovisno o resursima</small></p>
+        </div>
+      </div>
+      <p class="note" data-en="Indicative starting prices, excluding VAT, confirmed in a written quote.">Okvirne početne cijene, bez PDV-a, potvrđuju se pisanom ponudom.</p>
+    </details>
+  </div>
+</section>
+
+<section id="onama">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow" data-en="(06) About us">(06) O nama</div>
+      <h2 data-en="You know your business. We know IT.">Vi poznajete svoj posao. Mi poznajemo IT.</h2>
+      <p class="lead" data-en="You bring the knowledge of your industry and we listen. We take the routine work off your hands, so you can focus on what matters.">Vi donosite znanje o svojoj djelatnosti, a mi slušamo. Preuzimamo rutinske poslove kako biste se mogli posvetiti onomu što je važno.</p>
+    </div>
+    <ul class="plain">
+      <li><strong data-en="We listen first">Najprije slušamo</strong><span data-en="We start from how you work.">Polazimo od toga kako Vi radite.</span></li>
+      <li><strong data-en="Measurable results">Mjerljivi rezultati</strong><span data-en="We agree on success up front.">Uspjeh dogovaramo unaprijed.</span></li>
+      <li><strong data-en="Plain language">Jasan jezik</strong><span data-en="No jargon.">Bez žargona.</span></li>
+      <li><strong data-en="Your data stays yours">Vaši podaci ostaju Vaši</strong><span data-en="Security and compliance from day one.">Sigurnost i usklađenost od prvoga dana.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="kontakt" class="contact">
+  <div class="wrap">
+    <div class="eyebrow" data-en="(07) Contact">(07) Kontakt</div>
+    <h2 data-en="Tell us where things get stuck">Recite nam gdje zapinje</h2>
+    <p class="lead" data-en="The 30-minute introductory call is free.">Uvodni razgovor od 30 minuta besplatan je.</p>
+    <a class="btn" href="mailto:[EMAIL]" data-en="Send us an email">Pošaljite nam poruku</a>
+    <dl>
+      <div><dt data-en="Email">E-pošta</dt><dd>[EMAIL]</dd></div>
+      <div><dt data-en="Phone">Telefon</dt><dd>[TELEFON]</dd></div>
+      <div><dt data-en="Address">Adresa</dt><dd>[ADRESA]</dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <dl class="tb">
+      <div class="w"><dt data-en="Company">Tvrtka</dt><dd>Adriawise [PRAVNI OBLIK]</dd></div>
+      <div class="w"><dt data-en="Registered office">Sjedište</dt><dd>[ADRESA SJEDIŠTA]</dd></div>
+      <div><dt>OIB</dt><dd>[OIB]</dd></div>
+      <div><dt>MBS</dt><dd>[MBS]</dd></div>
+      <div><dt data-en="Registered at">Upisano pri</dt><dd>[TRGOVAČKI SUD]</dd></div>
+      <div><dt data-en="Share capital">Temeljni kapital</dt><dd>[TEMELJNI KAPITAL]</dd></div>
+      <div class="w"><dt data-en="Management">Uprava</dt><dd>[UPRAVA]</dd></div>
+      <div class="w"><dt>IBAN</dt><dd>[IBAN]</dd></div>
+    </dl>
+    <p class="fl"><span>© 2026 Adriawise</span><a href="#[PORTAL_URL]" data-en="Platform portal (coming soon)">Portal platforme (uskoro)</a></p>
+  </div>
+</footer>
+
+<script>
+const head = {
+  hr: [document.title, document.querySelector('meta[name=description]').content],
+  en: ['Adriawise – AI consulting and web presence for businesses',
+       'Adriawise is a consulting company: we analyse business processes and improve them digitally – with AI and IT solutions, compliant, with data kept in the EU. We also build and maintain your web presence.']
+};
+const els = [...document.querySelectorAll('[data-en]')];
+els.forEach(e => e.dataset.hr = e.innerHTML);
+const btn = document.getElementById('lang');
+function setLang(l) {
+  document.documentElement.lang = l;
+  els.forEach(e => e.innerHTML = e.dataset[l]);
+  document.title = head[l][0];
+  document.querySelector('meta[name=description]').content = head[l][1];
+  btn.textContent = l === 'hr' ? 'EN' : 'HR';
+  try { localStorage.lang = l; } catch (e) {}
+}
+btn.onclick = () => setLang(document.documentElement.lang === 'hr' ? 'en' : 'hr');
+try { if (localStorage.lang === 'en') setLang('en'); } catch (e) {}
+
+const root = document.documentElement;
+document.getElementById('theme').onclick = () => {
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.theme = root.dataset.theme; } catch (e) {}
+  queue();
+};
+
+const openTarget = () => {
+  const el = document.getElementById(location.hash.slice(1));
+  const d = el && (el.matches('details') ? el : el.querySelector('details.dig'));
+  if (d && el.id !== 'ai') d.open = true;
+};
+addEventListener('hashchange', openTarget); openTarget();
+
+// Hero: a drafting grid laid on the page's own columns (12 wide, 4 on phones).
+// It is static, so it reads the same with or without a pointer. Near the pointer the nodes
+// get centre marks, link to their neighbours and to the pointer, and a zone readout follows it.
+const hero = document.querySelector('.hero'), hwrap = hero.querySelector('.wrap');
+const cv = document.getElementById('dots'), cx = cv.getContext('2d');
+const css = n => getComputedStyle(root).getPropertyValue(n).trim();
+const FIG = [[9, 1], [10, 2], [12, 1], [11, 3], [12, 4], [10, 4]]; // fixed figure in the empty top right (desktop)
+let W, H, x0, cw, cols, mouse = null, queued = false;
+function size() {
+  const r = devicePixelRatio || 1, hb = hero.getBoundingClientRect(), wb = hwrap.getBoundingClientRect(), s = getComputedStyle(hwrap);
+  const pl = parseFloat(s.paddingLeft), inner = wb.width - pl - parseFloat(s.paddingRight);
+  W = hb.width; H = hb.height;
+  cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0);
+  x0 = wb.left - hb.left + pl; cols = matchMedia('(max-width:900px)').matches ? 4 : 12; cw = inner / cols; // same breakpoint as the CSS
+}
+function mark(x, y, r, a) { // a centre mark: small circle crossed by a dash-dot cross
+  cx.globalAlpha = a;
+  cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); cx.stroke();
+  cx.setLineDash([5, 2, 1.5, 2]); cx.beginPath();
+  cx.moveTo(x - r - 5, y); cx.lineTo(x + r + 5, y); cx.moveTo(x, y - r - 5); cx.lineTo(x, y + r + 5);
+  cx.stroke(); cx.setLineDash([]);
+}
+function draw() {
+  queued = false;
+  const ink = css('--ink'), bg = css('--bg'), rows = Math.ceil(H / cw), R = cw * 1.9;
+  cx.clearRect(0, 0, W, H); cx.lineWidth = 1; cx.globalAlpha = 1;
+  cx.strokeStyle = css('--grid'); cx.beginPath();
+  for (let i = 0; i <= cols; i++) { const x = Math.round(x0 + i * cw) + .5; cx.moveTo(x, 0); cx.lineTo(x, H); }
+  cx.stroke();
+  cx.strokeStyle = css('--line'); cx.beginPath();
+  for (let i = 0; i <= cols; i++) for (let j = 1; j <= rows; j++) {
+    const x = x0 + i * cw, y = j * cw; cx.moveTo(x - 4, y); cx.lineTo(x + 4, y); cx.moveTo(x, y - 4); cx.lineTo(x, y + 4);
+  }
+  cx.stroke();
+  cx.strokeStyle = ink; cx.fillStyle = bg;
+  if (cols === 12) {
+    cx.globalAlpha = .5; cx.beginPath();
+    FIG.forEach(([i, j], k) => cx[k ? 'lineTo' : 'moveTo'](x0 + i * cw, j * cw)); cx.stroke();
+    FIG.forEach(([i, j]) => mark(x0 + i * cw, j * cw, 4, .8));
+  }
+  if (!mouse) return;
+  const near = [];
+  for (let i = 0; i <= cols; i++) for (let j = 1; j <= rows; j++) {
+    const x = x0 + i * cw, y = j * cw, m = 1 - Math.hypot(x - mouse.x, y - mouse.y) / R;
+    if (m > 0) near.push({ x, y, i, j, m });
+  }
+  for (const a of near) for (const b of near) if ((b.i === a.i + 1 && b.j === a.j) || (b.j === a.j + 1 && b.i === a.i)) {
+    cx.globalAlpha = Math.min(a.m, b.m) * .6; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
+  }
+  cx.strokeStyle = css('--accent'); cx.lineWidth = 1.5;
+  for (const p of near) { cx.globalAlpha = p.m; cx.beginPath(); cx.moveTo(mouse.x, mouse.y); cx.lineTo(p.x, p.y); cx.stroke(); }
+  cx.strokeStyle = ink; cx.lineWidth = 1;
+  for (const p of near) mark(p.x, p.y, 2 + p.m * 3, p.m);
+  // zone readout, as on a drawing sheet: row letter + column number
+  const zone = String.fromCharCode(65 + Math.min(25, Math.floor(mouse.y / cw))) + Math.max(1, Math.min(cols, Math.floor((mouse.x - x0) / cw) + 1));
+  cx.globalAlpha = 1; cx.font = '700 11px ' + css('--din');
+  const tw = cx.measureText(zone).width + 12, bx = Math.min(mouse.x + 14, W - tw - 4), by = Math.max(mouse.y - 28, 4);
+  cx.fillStyle = ink; cx.fillRect(bx, by, tw, 18); cx.fillStyle = bg; cx.fillText(zone, bx + 6, by + 13);
+}
+function queue() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
+const point = e => { const r = hero.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; queue(); };
+hero.addEventListener('pointermove', point);
+hero.addEventListener('pointerdown', point);
+['pointerleave', 'pointercancel'].forEach(t => hero.addEventListener(t, () => { mouse = null; queue(); }));
+new ResizeObserver(() => { size(); draw(); }).observe(hero); // window resize, language switch, font load
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', queue);
+</script>
+</body>
+</html>
