@@ -1,0 +1,26 @@
+# Everything for a fresh Apple silicon Mac. Apply with: brew bundle --file bootstrap/Brewfile
+
+# Terminal and editor
+cask "rex-app"
+cask "visual-studio-code"
+cask "claude-code"
+
+# Infrastructure
+brew "kubernetes-cli"
+brew "tfswitch" # installs and switches Terraform versions
+cask "freelens" # Kubernetes UI
+brew "kustomize"
+brew "fluxcd" # flux CLI for GitOps
+brew "trivy" # vulnerability scanner for images and IaC
+
+# Everyday tools
+brew "git"
+brew "gh"
+brew "jq"
+brew "yq"
+
+# Python, newer than the one macOS ships (provides python3 and pip3)
+brew "python"
+
+# Containers without Docker Desktop: Apple's runtime (needs macOS 26 or later)
+brew "container"
